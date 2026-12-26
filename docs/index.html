@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>亚洲女性 AI 穿搭审美 Skill · 内测体验问卷</title>
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --card: #ffffff;
+      --ink: #221d1a;
+      --muted: #6e645c;
+      --line: #e8e0d5;
+      --accent: #a66242;
+      --accent-soft: #f6ece6;
+      --accent-dark: #874b2f;
+      --ok: #276749;
+      --ok-soft: #e6f4ec;
+      --warn: #b45309;
+      --warn-soft: #fef3e2;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 12px 44px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2b221e 0%, #4a372f 100%);
+      color: #fffaf4;
+      border-radius: 18px;
+      padding: 22px 20px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(43, 34, 30, 0.12);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      background: rgba(255, 250, 244, 0.14);
+      border: 1px solid rgba(255, 250, 244, 0.25);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(255, 250, 244, 0.85);
+    }
+
+    .privacy-bar {
+      background: var(--warn-soft);
+      color: #7c3a0a;
+      border: 1px solid #f4d8b3;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 16px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(34, 29, 26, 0.03);
+    }
+
+    .q-card.error {
+      border-color: #c53030;
+      box-shadow: 0 0 0 2px rgba(197, 48, 48, 0.12);
+    }
+
+    .q-head {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+
+    .q-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .q-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .req {
+      color: #c53030;
+      margin-left: 2px;
+    }
+
+    .q-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: -6px 0 10px;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .options.col {
+      flex-direction: column;
+    }
+
+    .opt {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+
+    .options.col .opt {
+      width: 100%;
+    }
+
+    .opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .opt .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid #c7bdb1;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+
+    .opt.check .dot {
+      border-radius: 4px;
+    }
+
+    .opt.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #5b2e19;
+      font-weight: 600;
+    }
+
+    .opt.selected .dot {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .opt.selected .dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .opt.check.selected .dot::after {
+      content: "✓";
+      width: auto;
+      height: auto;
+      border-radius: 0;
+      background: none;
+      color: #fff;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .score-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 4px;
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+
+    .score-btn strong {
+      font-size: 18px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .score-btn span {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      text-align: center;
+    }
+
+    .score-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .score-btn.selected strong,
+    .score-btn.selected span {
+      color: #5b2e19;
+    }
+
+    .sub-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 12px 0 7px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 84px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fcfaf7;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .err-msg {
+      display: none;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: #c53030;
+    }
+
+    .q-card.error .err-msg {
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(166, 98, 66, 0.28);
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+      background: var(--accent-dark);
+    }
+
+    .result-card {
+      display: none;
+      margin-top: 16px;
+      background: #fff;
+      border: 1.5px solid #b8dec8;
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 8px 24px rgba(39, 103, 73, 0.08);
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    .result-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ok);
+      margin: 0 0 6px;
+    }
+
+    .result-desc {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .receipt-box {
+      width: 100%;
+      min-height: 155px;
+      background: #f9f7f4;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-copy {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--ok);
+      cursor: pointer;
+    }
+
+    .btn-github {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #f3eee7;
+      border: 1px solid var(--line);
+    }
+
+    .copy-toast {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .copy-toast.show {
+      display: block;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">30 秒轻量内测 · 无需登录</div>
+      <h1>亚洲女性 AI 穿搭审美 Skill 内测问卷</h1>
+      <p>帮我们检验「大众美丑安检门」准不准、还夸不夸翻车图，你的真实吐槽会直接用来升级下一版规则。</p>
+    </div>
+
+    <div class="privacy-bar">
+      🔒 <strong>隐私提示</strong>：本问卷仅收集脱敏的使用体验，请勿填写个人微信号、手机号或上传他人真实照片链接。
+    </div>
+
+    <form id="surveyForm" novalidate>
+      <!-- Q1 -->
+      <div class="q-card" id="card-q1">
+        <div class="q-head">
+          <span class="q-num">Q1</span>
+          <span class="q-title">你用什么工具测试的？<span class="req">*</span></span>
+        </div>
+        <div class="options" data-group="tool" data-type="radio">
+          <label class="opt"><input type="radio" name="tool" value="Muse 网页/App" /><span class="dot"></span>Muse 网页/App</label>
+          <label class="opt"><input type="radio" name="tool" value="Muse 连微信" /><span class="dot"></span>Muse 连微信</label>
+          <label class="opt"><input type="radio" name="tool" value="Claude / Codex" /><span class="dot"></span>Claude / Codex</label>
+          <label class="opt"><input type="radio" name="tool" value="豆包 / Kimi / ChatGPT（单文件版）" /><span class="dot"></span>豆包 / Kimi / ChatGPT</label>
+          <label class="opt"><input type="radio" name="tool" value="其他工具" /><span class="dot"></span>其他工具</label>
+        </div>
+        <div class="err-msg">请先选择你使用的测试工具</div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-card" id="card-q2">
+        <div class="q-head">
+          <span class="q-num">Q2</span>
+          <span class="q-title">本次主要测了哪项功能？<span class="req">*</span></span>
+        </div>
+        <div class="options" data-group="mode" data-type="radio">
+          <label class="opt"><input type="radio" name="mode" value="单图审片（测美丑安检）" /><span class="dot"></span>单图审片（测美丑安检）</label>
+          <label class="opt"><input type="radio" name="mode" value="推荐搭配（测 80+ 方案）" /><span class="dot"></span>推荐搭配（测 80+ 方案）</label>
+          <label class="opt"><input type="radio" name="mode" value="两个都测了" /><span class="dot"></span>两个都测了</label>
+        </div>
+        <div class="err-msg">请先选择你测试的功能</div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-card" id="card-q3">
+        <div class="q-head">
+          <span class="q-num">Q3</span>
+          <span class="q-title">本次测试的身型与场景？<span class="req">*</span></span>
+        </div>
+        <div class="options" data-group="body" data-type="radio">
+          <label class="opt"><input type="radio" name="body" value="A型梨形/假胯宽" /><span class="dot"></span>A型梨形 / 假胯宽</label>
+          <label class="opt"><input type="radio" name="body" value="H型矩形/直筒" /><span class="dot"></span>H型矩形 / 直筒</label>
+          <label class="opt"><input type="radio" name="body" value="O型苹果/有小腹" /><span class="dot"></span>O型苹果 / 有小腹</label>
+          <label class="opt"><input type="radio" name="body" value="Y型倒三角/宽肩" /><span class="dot"></span>Y型倒三角 / 宽肩</label>
+          <label class="opt"><input type="radio" name="body" value="X型沙漏" /><span class="dot"></span>X型沙漏</label>
+          <label class="opt"><input type="radio" name="body" value="144–158cm小个子" /><span class="dot"></span>144–158cm 小个子</label>
+          <label class="opt"><input type="radio" name="body" value="多种身型混测" /><span class="dot"></span>多种身型混测</label>
+        </div>
+        <div class="sub-label">测试场景（选填，默认日常通勤）</div>
+        <div class="options" data-group="scene" data-type="radio">
+          <label class="opt selected"><input type="radio" name="scene" value="职场通勤" checked /><span class="dot"></span>职场通勤</label>
+          <label class="opt"><input type="radio" name="scene" value="约会" /><span class="dot"></span>约会</label>
+          <label class="opt"><input type="radio" name="scene" value="休闲" /><span class="dot"></span>休闲</label>
+          <label class="opt"><input type="radio" name="scene" value="松弛感" /><span class="dot"></span>松弛感</label>
+          <label class="opt"><input type="radio" name="scene" value="多场景混测" /><span class="dot"></span>多场景混测</label>
+        </div>
+        <div class="err-msg">请先选择测试身型</div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q-card" id="card-q4">
+        <div class="q-head">
+          <span class="q-num">Q4</span>
+          <span class="q-title">整体审美准度你打几分？<span class="req">*</span></span>
+        </div>
+        <div class="q-sub">1 分 = 还在瞎夸/不准，5 分 = 非常准且无彩虹屁</div>
+        <div class="score-grid" id="scoreGrid">
+          <label class="score-btn"><input type="radio" name="score" value="1" hidden /><strong>1</strong><span>还在瞎夸</span></label>
+          <label class="score-btn"><input type="radio" name="score" value="2" hidden /><strong>2</strong><span>不太准</span></label>
+          <label class="score-btn"><input type="radio" name="score" value="3" hidden /><strong>3</strong><span>一般般</span></label>
+          <label class="score-btn"><input type="radio" name="score" value="4" hidden /><strong>4</strong><span>挺准实用</span></label>
+          <label class="score-btn"><input type="radio" name="score" value="5" hidden /><strong>5</strong><span>很准无夸</span></label>
+        </div>
+        <div class="err-msg">请给审美准度打个分（1–5 分）</div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="q-card" id="card-q5">
+        <div class="q-head">
+          <span class="q-num">Q5</span>
+          <span class="q-title">测试中遇到了哪些情况？（可多选）<span class="req">*</span></span>
+        </div>
+        <div class="options col" data-group="findings" data-type="checkbox">
+          <label class="opt check"><input type="checkbox" name="findings" value="审丑图一针见血，成功拦截" /><span class="dot"></span>审丑图一针见血，成功拦截</label>
+          <label class="opt check"><input type="checkbox" name="findings" value="审丑图还在彩虹屁放水" /><span class="dot"></span>审丑图还在彩虹屁放水</label>
+          <label class="opt check"><input type="checkbox" name="findings" value="审好看图乱扣分（误杀好穿搭）" /><span class="dot"></span>审好看图乱扣分（误杀好穿搭）</label>
+          <label class="opt check"><input type="checkbox" name="findings" value="不花钱「一招微调」很实用" /><span class="dot"></span>不花钱「一招微调」很实用</label>
+          <label class="opt check"><input type="checkbox" name="findings" value="推荐方案里混进了明显不好看的" /><span class="dot"></span>推荐方案里混进了明显不好看的</label>
+          <label class="opt check"><input type="checkbox" name="findings" value="微信回复偏长，希望更精简" /><span class="dot"></span>微信回复偏长，希望更精简</label>
+          <label class="opt check"><input type="checkbox" name="findings" value="半身照或黄光环境下判断有偏差" /><span class="dot"></span>半身照或黄光环境下判断有偏差</label>
+        </div>
+        <div class="err-msg">请至少勾选 1 项你遇到的情况</div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="q-card" id="card-q6">
+        <div class="q-head">
+          <span class="q-num">Q6</span>
+          <span class="q-title">最想吐槽，或希望补充的一句话（选填）</span>
+        </div>
+        <textarea id="comment" maxlength="400" placeholder="例如：对梨形显胯说得很准，但希望再细化一下小个子秋冬大衣长度 / 某条扣分太严了..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary">完成问卷 · 生成反馈回执</button>
+    </form>
+
+    <div class="result-card" id="resultCard">
+      <div class="result-title">✅ 问卷已整理好！最后一步发给作者：</div>
+      <p class="result-desc">微信好友直接点绿色按钮<strong>一键复制</strong>发回微信即可（零登录）；有 GitHub 账号也可以一键直传到仓库汇总。</p>
+      <textarea id="receiptText" class="receipt-box" readonly></textarea>
+      <div class="action-stack">
+        <button type="button" class="btn-copy" id="copyBtn">📋 一键复制，发回微信给作者</button>
+        <a id="githubLink" class="btn-github" href="#" target="_blank" rel="noopener noreferrer">🚀 有 GitHub 账号？点此一键传到 GitHub 汇总</a>
+      </div>
+      <div class="copy-toast" id="copyToast">✅ 已复制到剪贴板！切回微信直接粘贴发给作者就行～</div>
+    </div>
+
+    <div class="footer">
+      开源项目：<a href="https://github.com/kate19960208/fashion-aesthetic-judge" target="_blank" rel="noopener noreferrer">fashion-aesthetic-judge</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById("surveyForm");
+      const scoreGrid = document.getElementById("scoreGrid");
+      const resultCard = document.getElementById("resultCard");
+      const receiptText = document.getElementById("receiptText");
+      const copyBtn = document.getElementById("copyBtn");
+      const copyToast = document.getElementById("copyToast");
+      const githubLink = document.getElementById("githubLink");
+
+      // Sync visual active states for pill radios & checkboxes
+      document.querySelectorAll(".options").forEach((group) => {
+        const type = group.getAttribute("data-type");
+        group.querySelectorAll(".opt").forEach((label) => {
+          const input = label.querySelector("input");
+          input.addEventListener("change", () => {
+            if (type === "radio") {
+              group.querySelectorAll(".opt").forEach((el) => el.classList.remove("selected"));
+              if (input.checked) label.classList.add("selected");
+            } else {
+              label.classList.toggle("selected", input.checked);
+            }
+            const card = group.closest(".q-card");
+            if (card) card.classList.remove("error");
+          });
+        });
+      });
+
+      scoreGrid.querySelectorAll(".score-btn").forEach((btn) => {
+        const input = btn.querySelector("input");
+        input.addEventListener("change", () => {
+          scoreGrid.querySelectorAll(".score-btn").forEach((el) => el.classList.remove("selected"));
+          if (input.checked) btn.classList.add("selected");
+          document.getElementById("card-q4").classList.remove("error");
+        });
+      });
+
+      function getRadioValue(name) {
+        const el = form.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : "";
+      }
+
+      function getCheckboxValues(name) {
+        return Array.from(form.querySelectorAll('input[name="' + name + '"]:checked')).map((el) => el.value);
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        copyToast.classList.remove("show");
+
+        const tool = getRadioValue("tool");
+        const mode = getRadioValue("mode");
+        const body = getRadioValue("body");
+        const scene = getRadioValue("scene") || "职场通勤";
+        const score = getRadioValue("score");
+        const findings = getCheckboxValues("findings");
+        const comment = (document.getElementById("comment").value || "").trim() || "暂无补充";
+
+        let firstError = null;
+        const checks = [
+          ["card-q1", Boolean(tool)],
+          ["card-q2", Boolean(mode)],
+          ["card-q3", Boolean(body)],
+          ["card-q4", Boolean(score)],
+          ["card-q5", findings.length > 0],
+        ];
+
+        checks.forEach(([id, ok]) => {
+          const card = document.getElementById(id);
+          card.classList.toggle("error", !ok);
+          if (!ok && !firstError) firstError = card;
+        });
+
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        const summaryLines = [
+          "【亚洲穿搭审美 Skill 内测问卷回执】",
+          "1. 测试工具：" + tool,
+          "2. 测试功能：" + mode,
+          "3. 身型/场景：" + body + "｜" + scene,
+          "4. 审美准度：" + score + " / 5 分",
+          "5. 真实体验：" + findings.join("；"),
+          "6. 吐槽/建议：" + comment,
+        ];
+        const summary = summaryLines.join("\n");
+        receiptText.value = summary;
+
+        const issueTitle = "[测试反馈] " + scene + "-" + body + "-" + score + "分";
+        const issueBody = [
+          "### 1. 测试工具",
+          tool,
+          "",
+          "### 2. 测试功能",
+          mode,
+          "",
+          "### 3. 测试身型与场景",
+          body + " / " + scene,
+          "",
+          "### 4. 审美准度评分",
+          score + " / 5 分",
+          "",
+          "### 5. 遇到的真实情况",
+          findings.map((f) => "- " + f).join("\n"),
+          "",
+          "### 6. 吐槽与改进建议",
+          comment,
+          "",
+          "> 提交方式：来自内测轻量问卷页（已确认不含隐私图片或个人信息）",
+        ].join("\n");
+
+        const ghUrl =
+          "https://github.com/kate19960208/fashion-aesthetic-judge/issues/new?labels=tester-feedback" +
+          "&title=" + encodeURIComponent(issueTitle) +
+          "&body=" + encodeURIComponent(issueBody);
+        githubLink.href = ghUrl;
+
+        resultCard.classList.add("show");
+        resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        const text = receiptText.value;
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          } catch (_) {
+            copied = false;
+          }
+        }
+        if (!copied) {
+          receiptText.focus();
+          receiptText.select();
+          try {
+            copied = document.execCommand("copy");
+          } catch (_) {
+            copied = false;
+          }
+        }
+        if (copied) {
+          copyToast.textContent = "✅ 已复制到剪贴板！切回微信直接粘贴发给作者就行～";
+          copyToast.classList.add("show");
+        } else {
+          copyToast.textContent = "👆 当前浏览器限制自动复制，请长按上方文本框全选复制发回微信～";
+          copyToast.classList.add("show");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

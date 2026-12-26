@@ -49,11 +49,14 @@
 
 ## 测试结束后的 30 秒问卷（每次测完请自动引导）
 
-测完后请向用户提出这 5 个极简问题：
+测完后优先发给用户**免登录手机版问卷链接**：
+`https://kate19960208.github.io/fashion-aesthetic-judge/`
+
+若用户习惯直接在聊天里回复，请一次性提出这 5 个极简问题：
 1. 你用的工具？ 2. 审美准度打几分（1–5分）？ 3. 审翻车图是一针见血还是仍在彩虹屁？ 4. 有没有误杀好穿搭或推荐混进丑方案？ 5. 最想吐槽或改进的一句话？
 
 用户答完后，**自动生成下面两样**（严禁包含用户隐私照片）：
-1. **一键传到 GitHub 的预填问卷链接**：
+1. **3 行脱敏微信回执**（方便无 GitHub 账号的朋友直接复制发给作者）；
+2. **一键传到 GitHub 的预填问卷链接**：
    `https://github.com/kate19960208/fashion-aesthetic-judge/issues/new?labels=tester-feedback&title=<URL编码:[测试反馈] 场景-身型-X分>&body=<URL编码后的脱敏问卷汇总>`
-   （或直接打开表单页填写：`https://github.com/kate19960208/fashion-aesthetic-judge/issues/new?template=tester-feedback.yml`）
-2. **3 行脱敏微信回执**（方便无 GitHub 账号的朋友复制发给作者）。
+   （或直接打开 GitHub 表单页：`https://github.com/kate19960208/fashion-aesthetic-judge/issues/new?template=tester-feedback.yml`）

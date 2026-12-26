@@ -29,6 +29,8 @@ fashion-aesthetic-judge/
 │   ├── social-audit-card.html              # 自媒体可视化审片报告卡（3:4 与 9:16）
 │   ├── tester-feedback-questionnaire.md    # 内测 5 问轻量问卷 + 一键传 GitHub 预填链接规范
 │   └── quick-single-file-prompt.md         # 小白单文件直喂版（拖进豆包/Kimi/ChatGPT 即可用）
+├── docs/
+│   └── index.html                          # 免登录手机端 H5 内测问卷页（GitHub Pages 直达）
 ├── .github/ISSUE_TEMPLATE/
 │   └── tester-feedback.yml                 # GitHub 官方结构化内测问卷表单
 └── evals/                                  # 50 图亚洲盲测协议 + 自动统计/合规校验脚本
@@ -41,10 +43,11 @@ fashion-aesthetic-judge/
 - **普通小白（豆包 / Kimi / ChatGPT / Gemini）**：直接把 [templates/quick-single-file-prompt.md](templates/quick-single-file-prompt.md) 拖进聊天框即可开测。
 - **自媒体可视化展示**：用浏览器打开 `templates/social-audit-card.html`，修改顶部 `REPORT_PRESETS` 数据即可截图/录屏出图。
 
-## 内测反馈问卷（答完一键传 GitHub）
+## 内测反馈问卷（免登录手机页 + 一键传 GitHub）
 
-- 每次测完后，直接对 AI 说 **“填测试问卷”**，AI 会问 5 个超短问题，并自动生成一个**已填好内容的 GitHub 提交链接**（点一下即提交到本仓库 Issues）+ 一段 3 行脱敏微信回执；
-- 也可以直接点击打开本仓库自带的网页版内测问卷提交：[👉 点此填写穿搭审美 Skill 内测体验问卷](https://github.com/kate19960208/fashion-aesthetic-judge/issues/new?template=tester-feedback.yml)
+- **微信好友免登录直接填（推荐）**：[👉 点此打开 30 秒手机版内测问卷](https://kate19960208.github.io/fashion-aesthetic-judge/)（无需任何账号，点选 6 题后一键复制回执发微信；有 GitHub 账号也可直接一键传到仓库汇总）；
+- **在聊天里直接填**：每次测完后对 AI 说 **“填测试问卷”**，AI 会问 5 个超短问题，并自动生成已填好内容的 GitHub 提交链接 + 3 行脱敏微信回执；
+- **GitHub 官方表单直填**：[👉 点此用 GitHub 账号直接提交](https://github.com/kate19960208/fashion-aesthetic-judge/issues/new?template=tester-feedback.yml)
 
 ## 50 图盲测与发布前合规校验
 

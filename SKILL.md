@@ -107,7 +107,9 @@ description: >
 - 在“套 A 好看、套 B 好看、套 C 也好看”的前提下，加载用户的本地个人档案 `profiles/<user_id>.json`（受 `.gitignore` 保护，仅本机读写，字段：`height_cm`, `body_type`, `bone_type`, `skin_tone`, `preferred_styles`, `choice_history`），排出推荐顺序并简述每套风格侧重（例：偏利落 / 偏温柔 / 偏松弛）。
 - 引导用户做 2 秒钟偏好反馈（“这 3 套里你更偏向哪一套的风格？”），将选择追加写入 `profiles/<user_id>.json` 的 `choice_history`，下次在 80+ 池内定向倾斜；**永远不得为了迁就偏好而放行 <80 分或触红线的方案**。
 
-### 阶段 4：内测反馈问卷与一键提交 GitHub（测试场景触发）
+### 阶段 4：内测反馈问卷与一键提交（测试场景触发）
 
-- 当用户明确表示在**内测/试用本 Skill**、说出“填问卷 / 提交反馈 / 记录测试感受”，或在一轮测试结束时，按 `templates/tester-feedback-questionnaire.md` 发起 **30 秒 5 问轻量问卷**；
-- 收到回答后：① 若宿主支持本地写盘，则脱敏记录至本地 `feedback/test_log.md`（受 `.gitignore` 保护）；② 自动输出**一键预填的 GitHub Issue 提交链接**（`https://github.com/kate19960208/fashion-aesthetic-judge/issues/new?...`，点击确认即可将问卷直接提交到作者 GitHub 仓库的 `tester-feedback` Issues 列表）；③ 同步输出 **3 行脱敏微信回执** 供无 GitHub 账号的测试者直接复制转发。**严禁在公开链接中携带用户隐私照片或个人信息。**
+- 当用户明确表示在**内测/试用本 Skill**、说出“填问卷 / 提交反馈 / 记录测试感受”，或在一轮测试结束时，按 `templates/tester-feedback-questionnaire.md` 引导填写问卷：
+  - **免登录手机问卷直达链接（微信好友首选）**：`https://kate19960208.github.io/fashion-aesthetic-judge/`（打开即点选 6 题，点完一键复制回执发微信，有 GitHub 账号也可一键传 GitHub）；
+  - 或在对话内直接完成 **30 秒 5 问轻量问卷**；
+- 收到回答后：① 若宿主支持本地写盘，则脱敏记录至本地 `feedback/test_log.md`（受 `.gitignore` 保护）；② 自动输出**一键预填的 GitHub Issue 提交链接**（`https://github.com/kate19960208/fashion-aesthetic-judge/issues/new?...`）；③ 同步输出 **3 行脱敏微信回执** 供无 GitHub 账号的测试者直接复制转发。**严禁在公开链接中携带用户隐私照片或个人信息。**
