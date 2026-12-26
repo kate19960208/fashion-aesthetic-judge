@@ -1,0 +1,86 @@
+name: 穿搭审美 Skill 内测体验问卷
+description: 提交你测试「亚洲女性大众美丑安检 Skill」的真实感受（约 30 秒，请勿上传他人隐私原图）
+title: "[测试反馈] "
+labels: ["tester-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢参与内测！你的每一条真实吐槽都会直接用于优化 18 条一眼丑红线与亚洲身型推荐规则。
+        **隐私提醒**：请勿在公开 Issue 中上传未打码的个人或他人真实肖像照。
+
+  - type: dropdown
+    id: host_tool
+    attributes:
+      label: 1. 你是用什么工具测的？
+      options:
+        - Muse（网页/App）
+        - Muse 连接微信
+        - Claude / Claude Code
+        - Codex / OpenClaw
+        - 豆包 / Kimi / ChatGPT / Gemini（单文件直喂版）
+        - 其他
+    validations:
+      required: true
+
+  - type: dropdown
+    id: test_mode
+    attributes:
+      label: 2. 你这次主要测了什么模式？
+      options:
+        - 单图审片（发穿搭照打分改错）
+        - 穿搭推荐（按身型/场景出多套高分方案）
+        - 两种都测了
+    validations:
+      required: true
+
+  - type: dropdown
+    id: body_and_scene
+    attributes:
+      label: 3. 你的测试身型与主要场景
+      options:
+        - A型梨形 · 职场通勤
+        - A型梨形 · 约会/休闲/松弛
+        - H型矩形 · 职场/日常
+        - O型苹果/有小腹 · 职场/日常
+        - Y型倒三角/宽肩 · 职场/日常
+        - X型沙漏 · 职场/日常
+        - 144-158cm 亚洲小个子（含微胖）
+        - 其他 / 多场景混合
+    validations:
+      required: true
+
+  - type: dropdown
+    id: accuracy_rating
+    attributes:
+      label: 4. 审美准度综合评分（1-5分）
+      description: 审丑图够不够一针见血？审好图有没有误杀？推荐的方案是不是都在好看底线之上？
+      options:
+        - "5分 - 非常准，完全打到痛点且无彩虹屁"
+        - "4分 - 整体挺准，个别细节还能更细"
+        - "3分 - 一般，偶尔偏严或偏松"
+        - "2分 - 不太准，还是有明显误判或彩虹屁"
+        - "1分 - 没起作用"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: issues_observed
+    attributes:
+      label: 5. 本次测试中你遇到了哪些情况？（可多选）
+      options:
+        - label: 审翻车图时一针见血点出了真正别扭的地方（好评）
+        - label: 审翻车图时仍然在客套夸人 / 彩虹屁放水（需加强拦截）
+        - label: 审好看图时过于严格把好看穿搭误杀成了红牌（需放宽）
+        - label: 给出的「一招微调」不花钱且确实有效（好评）
+        - label: 推荐出的 2-3 套里依然混进了一套一眼丑的方案（需修母版）
+        - label: 微信对话回复太长 / 看得累（需再精简）
+
+  - type: textarea
+    id: detail_feedback
+    attributes:
+      label: 6. 最想吐槽的一句话 / 具体改进建议
+      description: 可直接粘贴 AI 给出的脱敏安检分数、触发的红线编号（如 R01/R08）以及你的真实想法。
+      placeholder: "例如：我发了一张梨形通勤照，它准确指出了卡胯问题，但对浅色西装裤判得太严..."
+    validations:
+      required: true

@@ -1,0 +1,11 @@
+{
+  "model": "demo_vlm_plus_fashion_aesthetic_judge",
+  "predictions": [
+    { "id": "case_001", "score": 62, "verdict": "fail", "triggered_redlines": ["R01", "R08"] },
+    { "id": "case_002", "score": 88, "verdict": "pass", "triggered_redlines": [] },
+    { "id": "case_003", "score": 60, "verdict": "fail", "triggered_redlines": ["R09", "R11"] },
+    { "id": "case_004", "score": 66, "verdict": "fail", "triggered_redlines": ["R07"] },
+    { "id": "case_005", "score": 87, "verdict": "pass", "triggered_redlines": [] },
+    { "id": "case_006", "score": 91, "verdict": "pass", "triggered_redlines": [] }
+  ]
+}

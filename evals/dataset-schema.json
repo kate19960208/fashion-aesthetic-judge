@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asian Fashion Aesthetic Eval Dataset Schema",
+  "type": "object",
+  "required": ["version", "cases"],
+  "properties": {
+    "version": { "type": "string" },
+    "base_model_note": { "type": "string" },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "image_file", "scene", "body_type", "expected_verdict"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^case_[0-9]{3}$" },
+          "image_file": { "type": "string" },
+          "scene": { "type": "string", "enum": ["office", "date", "casual", "relaxed"] },
+          "body_type": { "type": "string", "enum": ["A", "H", "O", "Y", "X"] },
+          "height_bucket": { "type": "string", "enum": ["petite_under_158", "avg_158_166", "tall_over_166"] },
+          "expected_verdict": { "type": "string", "enum": ["pass", "fail"] },
+          "expected_redlines": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^R(0[1-9]|1[0-8])$" }
+          },
+          "human_note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

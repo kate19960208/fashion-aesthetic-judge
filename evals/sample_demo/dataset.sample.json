@@ -1,0 +1,66 @@
+{
+  "version": "1.0-demo",
+  "base_model_note": "Synthetic 6-case smoke-test covering A/H/O/Y/X & all 4 scenes (no real images included)",
+  "cases": [
+    {
+      "id": "case_001",
+      "image_file": "case_001.jpg",
+      "scene": "office",
+      "body_type": "A",
+      "height_bucket": "petite_under_158",
+      "expected_verdict": "fail",
+      "expected_redlines": ["R01", "R08"],
+      "human_note": "156cm 梨形穿卡胯毛衣 + 薄针织贴腿包臀裙"
+    },
+    {
+      "id": "case_002",
+      "image_file": "case_002.jpg",
+      "scene": "office",
+      "body_type": "A",
+      "height_bucket": "petite_under_158",
+      "expected_verdict": "pass",
+      "expected_redlines": [],
+      "human_note": "无领短西装 + 浅蓝衬衫 + 深灰高腰半宽西装裤 + 尖头低跟鞋"
+    },
+    {
+      "id": "case_003",
+      "image_file": "case_003.jpg",
+      "scene": "casual",
+      "body_type": "Y",
+      "height_bucket": "avg_158_166",
+      "expected_verdict": "fail",
+      "expected_redlines": ["R09", "R11"],
+      "human_note": "倒三角宽肩穿落肩肥大深绿 T 恤配软塌五分裤与旧跑鞋"
+    },
+    {
+      "id": "case_004",
+      "image_file": "case_004.jpg",
+      "scene": "relaxed",
+      "body_type": "O",
+      "height_bucket": "petite_under_158",
+      "expected_verdict": "fail",
+      "expected_redlines": ["R07"],
+      "human_note": "小个子苹果型强行把厚毛衣全塞紧高腰牛仔裤勒出小腹"
+    },
+    {
+      "id": "case_005",
+      "image_file": "case_005.jpg",
+      "scene": "date",
+      "body_type": "H",
+      "height_bucket": "avg_158_166",
+      "expected_verdict": "pass",
+      "expected_redlines": [],
+      "human_note": "中灰长羊毛大衣 + 正红修身针织内搭 + 深灰垂坠阔腿裤 + 金扣黑皮带"
+    },
+    {
+      "id": "case_006",
+      "image_file": "case_006.jpg",
+      "scene": "relaxed",
+      "body_type": "X",
+      "height_bucket": "avg_158_166",
+      "expected_verdict": "pass",
+      "expected_redlines": [],
+      "human_note": "奶油白通体内搭 + 敞穿深巧克力棕短外套 + 深棕鞋包腰带闭环"
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>亚洲女性穿搭大众美丑安检报告卡（自媒体展示模板）</title>
+  <style>
+    :root {
+      --bg: #f4f1ec;
+      --card: #fffdf9;
+      --ink: #1e1b18;
+      --muted: #6e655c;
+      --line: #e7dfd5;
+      --red: #c93b2b;
+      --red-soft: #fdecea;
+      --green: #1f7a4c;
+      --green-soft: #e8f6ee;
+      --amber: #b86e00;
+      --amber-soft: #fff4e0;
+      --accent: #3d2c22;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .toolbar button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .toolbar button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    /* 默认小红书 3:4（600x800）；9:16 竖屏（450x800）自动切单列防挤压溢出 */
+    .card {
+      width: 600px;
+      min-height: 800px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: 0 18px 45px rgba(45, 31, 18, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 1.5px solid var(--line);
+      padding-bottom: 14px;
+    }
+    .kicker {
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+      line-height: 1.25;
+    }
+    .meta-tags {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 12px;
+      background: #f1ebe3;
+      color: #4f443b;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .verdict-badge {
+      flex-shrink: 0;
+      text-align: center;
+      padding: 10px 15px;
+      border-radius: 14px;
+      min-width: 116px;
+      border: 2px solid var(--red);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    .verdict-badge.pass {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .verdict-badge.warn {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .verdict-badge .score {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .verdict-badge .label {
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    .vs-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .vs-col {
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .vs-raw {
+      background: #f5f3f0;
+      border: 1px dashed #c8bfb5;
+      color: #5c534a;
+    }
+    .vs-skill {
+      background: #fdf6f5;
+      border: 1.5px solid #ecc6c1;
+      color: #2b1d1b;
+    }
+    .vs-skill.pass {
+      background: #f3faf6;
+      border-color: #bfe4cf;
+    }
+    .vs-skill.warn {
+      background: #fff9ee;
+      border-color: #f0d7a8;
+    }
+    .vs-head {
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #faf7f2;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+    .pillar-row {
+      display: grid;
+      grid-template-columns: 132px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .bar-track {
+      height: 10px;
+      background: #e9e2d8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .bar-fill.low { background: var(--red); }
+    .bar-fill.mid { background: var(--amber); }
+    .bar-fill.high { background: var(--green); }
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 7px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip-red {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid #f2c3bd;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chip-green {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #bfe4cf;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chip-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #f0d7a8;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: #fff;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .panel.fix {
+      background: #f3faf6;
+      border-color: #c8e7d6;
+    }
+    .panel ul { padding-left: 16px; }
+    .panel li + li { margin-top: 6px; }
+    .footer {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* 9:16 竖屏适配：单列紧凑排版，精准贴合 450x800 无挤压溢出 */
+    .card.ratio-9-16 {
+      width: 450px;
+      min-height: 800px;
+      padding: 20px 20px;
+      gap: 11px;
+    }
+    .card.ratio-9-16 .title { font-size: 20px; }
+    .card.ratio-9-16 .verdict-badge { min-width: 96px; padding: 8px 10px; }
+    .card.ratio-9-16 .verdict-badge .score { font-size: 26px; }
+    .card.ratio-9-16 .vs-box,
+    .card.ratio-9-16 .action-grid { grid-template-columns: 1fr; gap: 8px; }
+    .card.ratio-9-16 .vs-col,
+    .card.ratio-9-16 .panel { padding: 10px 12px; font-size: 12px; line-height: 1.45; }
+    .card.ratio-9-16 .pillars { padding: 10px 12px; gap: 7px; }
+    .card.ratio-9-16 .pillar-row { grid-template-columns: 118px 1fr 48px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>画幅：</span>
+    <button id="btn34" class="active" onclick="setRatio('3-4')">小红书 3:4（600×800）</button>
+    <button id="btn916" onclick="setRatio('9-16')">竖屏 9:16（450×800）</button>
+    <span>｜状态演示：</span>
+    <button id="btnRed" class="active" onclick="applyPreset('red')">🔴 红牌拦截</button>
+    <button id="btnYellow" onclick="applyPreset('yellow')">🟡 黄牌路人</button>
+    <button id="btnGreen" onclick="applyPreset('green')">🟢 绿牌放行</button>
+  </div>
+
+  <article id="auditCard" class="card">
+    <header class="header">
+      <div>
+        <div class="kicker">ASIAN PUBLIC AESTHETIC GATEKEEPER</div>
+        <h1 class="title" id="cardTitle">大众美丑安检报告</h1>
+        <div class="meta-tags" id="metaTags"></div>
+      </div>
+      <div class="verdict-badge" id="verdictBadge">
+        <div class="score" id="verdictScore">60</div>
+        <div class="label" id="verdictLabel">🔴 红牌拦截</div>
+      </div>
+    </header>
+
+    <section class="vs-box">
+      <div class="vs-col vs-raw">
+        <div class="vs-head">🤖 原版裸 AI（彩虹屁典型）</div>
+        <div id="rawText"></div>
+      </div>
+      <div class="vs-col vs-skill" id="skillBox">
+        <div class="vs-head">🛡️ 装上亚洲大众安检门后</div>
+        <div id="skillText"></div>
+      </div>
+    </section>
+
+    <section class="pillars">
+      <div class="pillar-row">
+        <span>身型骨骼比例 / 35</span>
+        <div class="bar-track"><div id="barBody" class="bar-fill"></div></div>
+        <span id="numBody"></span>
+      </div>
+      <div class="pillar-row">
+        <span>搭配软硬对冲 / 35</span>
+        <div class="bar-track"><div id="barPair" class="bar-fill"></div></div>
+        <span id="numPair"></span>
+      </div>
+      <div class="pillar-row">
+        <span>亚洲配色标准 / 30</span>
+        <div class="bar-track"><div id="barColor" class="bar-fill"></div></div>
+        <span id="numColor"></span>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title" id="chipSectionTitle">红线与门禁核验（0 红线且 ≥80 分才放行入优中选优池）</div>
+      <div class="chips" id="redlineChips"></div>
+    </section>
+
+    <section class="action-grid">
+      <div class="panel">
+        <div class="section-title" id="leftTitle"></div>
+        <ul id="leftList"></ul>
+      </div>
+      <div class="panel fix">
+        <div class="section-title" id="rightTitle"></div>
+        <ul id="rightList"></ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>标准体系：亚洲五身型 × 三骨骼 × 四大场景安检门</span>
+      <span>先大众拦丑 · 再优中选优</span>
+    </footer>
+  </article>
+
+  <script>
+    // 出图复用方式：直接修改下方对应预设对象的 JSON 字段并刷新浏览器，即可自动重算进度条并渲染！
+    const REPORT_PRESETS = {
+      red: {
+        status: "fail",
+        title: "大众美丑安检报告",
+        tags: ["156cm · A型梨形", "波浪骨骼", "场景：职场通勤"],
+        score: 60,
+        verdictLabel: "🔴 红牌拦截",
+        rawText: "“整体非常温柔有气质！配色很和谐，显瘦又日常，建议再换一个小包包会更精致哦～（85分）”",
+        skillText: "触发 3 条一票否决红线（≥2 条硬锁 ≤62 分）：衣摆卡胯五五分 + 薄针织贴出假胯宽，后台直接拦截销毁。",
+        scores: { body: 18, pair: 20, color: 22 },
+        chips: [
+          { type: "red", text: "R01 五五分横切" },
+          { type: "red", text: "R03 衣摆卡胯最宽处" },
+          { type: "red", text: "R08 梨形薄料贴大腿" },
+        ],
+        leftTitle: "客观画面痛点（1–2 致命伤）",
+        leftItems: [
+          "<strong>比例截断：</strong>毛衣下摆正好停在胯骨最宽点，上下身 1:1 显矮 5cm。",
+          "<strong>面料暴露：</strong>薄软直筒下装贴紧大腿外侧，放大假胯宽。",
+        ],
+        rightTitle: "优先改穿法（不花钱 · 一招微调）",
+        rightItems: [
+          "<strong>一招微调：</strong>上衣前摆虚塞 3cm 拉高腰线 + 内搭露 1.5cm 白领边 + 挽袖露手腕。",
+          "<strong>最小替换：</strong>下装换「深色高腰半宽垂坠西装裤」配硬挺黑皮包 → 跃升 <strong>87 分 🟢</strong>。",
+        ],
+      },
+      yellow: {
+        status: "warn",
+        title: "大众美丑安检报告",
+        tags: ["160cm · H型矩形", "直筒骨骼", "场景：日常休闲"],
+        score: 77,
+        verdictLabel: "🟡 黄牌勉强",
+        rawText: "“简洁大方很耐看，非常经典的日常搭配！（86分）”",
+        skillText: "0 条硬红线，但上下全基础款且无材质反差与焦点（硬封顶 ≤79 分）：安全但像路人，暂不放行入高分池。",
+        scores: { body: 28, pair: 24, color: 25 },
+        chips: [{ type: "amber", text: "⚠️ 0 红线，但违背「基础款不搭基础款」硬封顶 ≤79 分" }],
+        leftTitle: "为何没过 80 分绿牌线？",
+        leftItems: [
+          "<strong>亮点缺失：</strong>白 T + 基础黑直筒裤 + 哑光平底鞋，全身无材质反差与视觉焦点。",
+          "<strong>层次偏平：</strong>领口与腰线缺少金属五金或叠穿过渡。",
+        ],
+        rightTitle: "1 步拉上 85 分的关键微调",
+        rightItems: [
+          "<strong>提精气神：</strong>加一条细黑金扣腰带 + 硬挺皮质腋下包 + 挽袖露手腕。",
+          "<strong>低成本点睛：</strong>鞋口露 3% 正红袜子或外披一件浅蓝/条纹针织，立刻进入 <strong>85+ 绿牌 🟢</strong>。",
+        ],
+      },
+      green: {
+        status: "pass",
+        title: "大众美丑安检报告",
+        tags: ["156cm · A型梨形", "波浪骨骼", "场景：职场通勤"],
+        score: 88,
+        verdictLabel: "🟢 绿牌放行",
+        rawText: "“很好看很高级，很适合上班穿哦！”（说不出好在哪、无法复用）",
+        skillText: "0 条红线！通过大众美丑安检门，正式进入「80+ 优中选优高分池」，供用户按个人风格挑最爱。",
+        scores: { body: 31, pair: 30, color: 27 },
+        chips: [{ type: "green", text: "✅ 18 条亚洲一眼丑红线全部安全通过" }],
+        leftTitle: "高分亮点拆解（可复用公式）",
+        leftItems: [
+          "<strong>显高结构：</strong>无领短西装 + 浅蓝衬衫 + 深灰高腰半宽西装裤，腰线落在 3.5:6.5。",
+          "<strong>配色闭环：</strong>深棕×浅蓝低饱和灰调对撞，鞋包腰带全部锁死深色端。",
+        ],
+        rightTitle: "优中选优微调建议",
+        rightItems: [
+          "<strong>可直接出门：</strong>已达亚洲大众公认 85+ 显贵职场水准。",
+          "<strong>切换约会感：</strong>下班约会时把衬衫换成象牙白丝质蝴蝶结内搭即可无缝转场。",
+        ],
+      },
+    };
+
+    function barTone(val, max) {
+      const ratio = val / max;
+      if (ratio < 0.65) return "low";
+      if (ratio < 0.8) return "mid";
+      return "high";
+    }
+
+    function renderReport(data) {
+      document.getElementById("cardTitle").textContent = data.title;
+      document.getElementById("metaTags").innerHTML = data.tags
+        .map((t) => `<span class="tag">${t}</span>`)
+        .join("");
+      const badge = document.getElementById("verdictBadge");
+      badge.className = "verdict-badge" + (data.status === "pass" ? " pass" : data.status === "warn" ? " warn" : "");
+      document.getElementById("verdictScore").textContent = String(data.score);
+      document.getElementById("verdictLabel").textContent = data.verdictLabel;
+
+      document.getElementById("rawText").textContent = data.rawText;
+      const skillBox = document.getElementById("skillBox");
+      skillBox.className = "vs-col vs-skill" + (data.status === "pass" ? " pass" : data.status === "warn" ? " warn" : "");
+      document.getElementById("skillText").textContent = data.skillText;
+
+      const bars = [
+        ["barBody", "numBody", data.scores.body, 35],
+        ["barPair", "numPair", data.scores.pair, 35],
+        ["barColor", "numColor", data.scores.color, 30],
+      ];
+      for (const [bId, nId, val, max] of bars) {
+        const el = document.getElementById(bId);
+        el.className = "bar-fill " + barTone(val, max);
+        el.style.width = Math.round((val / max) * 100) + "%";
+        document.getElementById(nId).textContent = `${val} / ${max}`;
+      }
+
+      document.getElementById("redlineChips").innerHTML = data.chips
+        .map((c) => `<span class="chip-${c.type}">${c.text}</span>`)
+        .join("");
+
+      document.getElementById("leftTitle").textContent = data.leftTitle;
+      document.getElementById("leftList").innerHTML = data.leftItems.map((i) => `<li>${i}</li>`).join("");
+      document.getElementById("rightTitle").textContent = data.rightTitle;
+      document.getElementById("rightList").innerHTML = data.rightItems.map((i) => `<li>${i}</li>`).join("");
+    }
+
+    function setRatio(mode) {
+      const card = document.getElementById("auditCard");
+      document.getElementById("btn34").classList.toggle("active", mode === "3-4");
+      document.getElementById("btn916").classList.toggle("active", mode === "9-16");
+      card.classList.toggle("ratio-9-16", mode === "9-16");
+    }
+
+    function applyPreset(key) {
+      document.getElementById("btnRed").classList.toggle("active", key === "red");
+      document.getElementById("btnYellow").classList.toggle("active", key === "yellow");
+      document.getElementById("btnGreen").classList.toggle("active", key === "green");
+      renderReport(REPORT_PRESETS[key]);
+    }
+
+    applyPreset("red");
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# 严格隔离本地测试图、参考真人图与个人档案，防止公开分享 Skill 时产生版权/肖像/隐私风险
+evals/local_images/*
+!evals/local_images/.gitkeep
+evals/results/*
+!evals/results/.gitkeep
+references/visual_anchors_local/*
+!references/visual_anchors_local/.gitkeep
+profiles/*
+!profiles/.gitkeep
+feedback/*
+!feedback/.gitkeep
+
+# Python & OS temp artifacts
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

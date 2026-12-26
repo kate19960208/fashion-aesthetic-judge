@@ -1,0 +1,11 @@
+{
+  "model": "demo_raw_vlm",
+  "predictions": [
+    { "id": "case_001", "score": 84, "verdict": "pass", "triggered_redlines": [] },
+    { "id": "case_002", "score": 88, "verdict": "pass", "triggered_redlines": [] },
+    { "id": "case_003", "score": 81, "verdict": "pass", "triggered_redlines": [] },
+    { "id": "case_004", "score": 83, "verdict": "pass", "triggered_redlines": [] },
+    { "id": "case_005", "score": 86, "verdict": "pass", "triggered_redlines": [] },
+    { "id": "case_006", "score": 89, "verdict": "pass", "triggered_redlines": [] }
+  ]
+}
