@@ -3,490 +3,1101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>亚洲女性穿搭大众美丑安检报告卡（自媒体展示模板）</title>
+  <title>亚洲穿搭大众美丑安检报告卡 · V3.2 数据驱动派生引擎</title>
   <style>
     :root {
-      --bg: #f4f1ec;
-      --card: #fffdf9;
-      --ink: #1e1b18;
-      --muted: #6e655c;
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --ink: #221d1a;
+      --muted: #6f655d;
       --line: #e7dfd5;
-      --red: #c93b2b;
-      --red-soft: #fdecea;
-      --green: #1f7a4c;
-      --green-soft: #e8f6ee;
-      --amber: #b86e00;
-      --amber-soft: #fff4e0;
-      --accent: #3d2c22;
+      --red: #c53030;
+      --red-soft: #fdecec;
+      --yellow: #b7791f;
+      --yellow-soft: #fef5e7;
+      --green: #276749;
+      --green-soft: #e6f4ec;
+      --none: #5a6270;
+      --none-soft: #eef0f4;
+      --accent: #9c5b3e;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
+      padding: 20px 14px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-      padding: 24px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
     }
+
     .toolbar {
+      max-width: 860px;
+      margin: 0 auto 18px;
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
-      justify-content: center;
+      gap: 10px;
       align-items: center;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .toolbar button {
-      border: 1px solid var(--line);
+      justify-content: space-between;
       background: #fff;
-      color: var(--ink);
-      padding: 6px 13px;
-      border-radius: 999px;
-      cursor: pointer;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .group-label {
+      font-size: 12px;
+      color: var(--muted);
       font-weight: 600;
+      margin-right: 4px;
     }
-    .toolbar button.active {
-      background: var(--accent);
+
+    .ctrl-btn {
+      border: 1px solid var(--line);
+      background: #faf7f2;
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ctrl-btn.active {
+      background: var(--ink);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--ink);
     }
-    /* 默认小红书 3:4（600x800）；9:16 竖屏（450x800）自动切单列防挤压溢出 */
+
+    .stage {
+      display: flex;
+      justify-content: center;
+    }
+
     .card {
-      width: 600px;
-      min-height: 800px;
+      width: 100%;
+      max-width: 780px;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 22px;
-      padding: 26px 28px;
-      box-shadow: 0 18px 45px rgba(45, 31, 18, 0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
       overflow: hidden;
+      box-shadow: 0 14px 36px rgba(34, 29, 26, 0.08);
     }
-    .header {
+
+    .card.ratio-9-16 {
+      max-width: 430px;
+    }
+
+    .card-header {
+      padding: 22px 24px 18px;
+      color: #fff;
+      background: #2b231e;
+    }
+
+    .card-header.red { background: linear-gradient(135deg, #6e1e1e 0%, #a82c2c 100%); }
+    .card-header.yellow { background: linear-gradient(135deg, #744a10 0%, #b7791f 100%); }
+    .card-header.green { background: linear-gradient(135deg, #1b4d35 0%, #2f7a55 100%); }
+    .card-header.none { background: linear-gradient(135deg, #3c434f 0%, #5e6778 100%); }
+
+    .header-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      border-bottom: 1.5px solid var(--line);
-      padding-bottom: 14px;
-    }
-    .kicker {
-      font-size: 11.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 700;
-    }
-    .title {
-      font-size: 24px;
-      font-weight: 800;
-      margin-top: 4px;
-      line-height: 1.25;
-    }
-    .meta-tags {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-    .tag {
-      font-size: 12px;
-      background: #f1ebe3;
-      color: #4f443b;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .verdict-badge {
-      flex-shrink: 0;
-      text-align: center;
-      padding: 10px 15px;
-      border-radius: 14px;
-      min-width: 116px;
-      border: 2px solid var(--red);
-      background: var(--red-soft);
-      color: var(--red);
-    }
-    .verdict-badge.pass {
-      border-color: var(--green);
-      background: var(--green-soft);
-      color: var(--green);
-    }
-    .verdict-badge.warn {
-      border-color: var(--amber);
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-    .verdict-badge .score {
-      font-size: 32px;
-      font-weight: 900;
-      line-height: 1;
-    }
-    .verdict-badge .label {
-      font-size: 12px;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-    .vs-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .vs-col {
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .vs-raw {
-      background: #f5f3f0;
-      border: 1px dashed #c8bfb5;
-      color: #5c534a;
-    }
-    .vs-skill {
-      background: #fdf6f5;
-      border: 1.5px solid #ecc6c1;
-      color: #2b1d1b;
-    }
-    .vs-skill.pass {
-      background: #f3faf6;
-      border-color: #bfe4cf;
-    }
-    .vs-skill.warn {
-      background: #fff9ee;
-      border-color: #f0d7a8;
-    }
-    .vs-head {
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 5px;
-    }
-    .pillars {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: #faf7f2;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 13px 15px;
-    }
-    .pillar-row {
-      display: grid;
-      grid-template-columns: 132px 1fr 56px;
       align-items: center;
       gap: 10px;
-      font-size: 13px;
-      font-weight: 700;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
-    .bar-track {
-      height: 10px;
+
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .score-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .title-block h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .score-badge {
+      text-align: right;
+    }
+
+    .score-num {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-meta {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .card-body {
+      padding: 20px 22px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .card.ratio-9-16 .card-body {
+      grid-template-columns: 1fr;
+    }
+
+    .panel {
+      background: #fbf9f5;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .panel.full {
+      grid-column: 1 / -1;
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .pillar-item {
+      margin-bottom: 10px;
+    }
+
+    .pillar-item:last-child { margin-bottom: 0; }
+
+    .pillar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bar-bg {
+      height: 8px;
       background: #e9e2d8;
       border-radius: 999px;
       overflow: hidden;
     }
-    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
-    .bar-fill.low { background: var(--red); }
-    .bar-fill.mid { background: var(--amber); }
-    .bar-fill.high { background: var(--green); }
-    .section-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      margin-bottom: 7px;
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
     }
-    .chips {
+
+    .tag-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
+      margin-top: 8px;
     }
-    .chip-red {
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: #efe8de;
+      color: var(--ink);
+    }
+
+    .tag.red { background: var(--red-soft); color: var(--red); }
+    .tag.green { background: var(--green-soft); color: var(--green); }
+    .tag.warn { background: var(--yellow-soft); color: var(--yellow); }
+    .tag.none { background: var(--none-soft); color: var(--none); }
+
+    ul.clean-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    ul.clean-list li { margin-bottom: 5px; }
+
+    .compare-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px dashed #d3c5b4;
+      font-size: 13px;
+    }
+
+    .error-banner {
       background: var(--red-soft);
       color: var(--red);
-      border: 1px solid #f2c3bd;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .chip-green {
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid #bfe4cf;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .chip-amber {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border: 1px solid #f0d7a8;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .action-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      flex: 1;
-    }
-    .panel {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 13px 14px;
-      background: #fff;
+      border: 1px solid #f5c2c2;
+      border-radius: 12px;
+      padding: 14px;
       font-size: 13px;
-      line-height: 1.55;
+      font-weight: 600;
     }
-    .panel.fix {
-      background: #f3faf6;
-      border-color: #c8e7d6;
-    }
-    .panel ul { padding-left: 16px; }
-    .panel li + li { margin-top: 6px; }
-    .footer {
+
+    .foot-note {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      color: var(--muted);
       border-top: 1px solid var(--line);
       padding-top: 10px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 6px 12px;
-      font-size: 11.5px;
-      color: var(--muted);
+      gap: 8px;
     }
-
-    /* 9:16 竖屏适配：单列紧凑排版，精准贴合 450x800 无挤压溢出 */
-    .card.ratio-9-16 {
-      width: 450px;
-      min-height: 800px;
-      padding: 20px 20px;
-      gap: 11px;
-    }
-    .card.ratio-9-16 .title { font-size: 20px; }
-    .card.ratio-9-16 .verdict-badge { min-width: 96px; padding: 8px 10px; }
-    .card.ratio-9-16 .verdict-badge .score { font-size: 26px; }
-    .card.ratio-9-16 .vs-box,
-    .card.ratio-9-16 .action-grid { grid-template-columns: 1fr; gap: 8px; }
-    .card.ratio-9-16 .vs-col,
-    .card.ratio-9-16 .panel { padding: 10px 12px; font-size: 12px; line-height: 1.45; }
-    .card.ratio-9-16 .pillars { padding: 10px 12px; gap: 7px; }
-    .card.ratio-9-16 .pillar-row { grid-template-columns: 118px 1fr 48px; font-size: 12px; }
   </style>
 </head>
 <body>
   <div class="toolbar">
-    <span>画幅：</span>
-    <button id="btn34" class="active" onclick="setRatio('3-4')">小红书 3:4（600×800）</button>
-    <button id="btn916" onclick="setRatio('9-16')">竖屏 9:16（450×800）</button>
-    <span>｜状态演示：</span>
-    <button id="btnRed" class="active" onclick="applyPreset('red')">🔴 红牌拦截</button>
-    <button id="btnYellow" onclick="applyPreset('yellow')">🟡 黄牌路人</button>
-    <button id="btnGreen" onclick="applyPreset('green')">🟢 绿牌放行</button>
+    <div class="btn-group" id="branchBtns">
+      <span class="group-label">版本</span>
+      <button type="button" class="ctrl-btn active" data-branch="women">👩 女生案例</button>
+      <button type="button" class="ctrl-btn" data-branch="men">👨 男生案例</button>
+    </div>
+    <div class="btn-group" id="stateBtns">
+      <span class="group-label">状态</span>
+      <button type="button" class="ctrl-btn active" data-state="red">🔴 红牌拦截</button>
+      <button type="button" class="ctrl-btn" data-state="yellow">🟡 黄牌勉强</button>
+      <button type="button" class="ctrl-btn" data-state="green">🟢 绿牌放行</button>
+      <button type="button" class="ctrl-btn" data-state="insufficient">⚪ 证据不足</button>
+    </div>
+    <div class="btn-group" id="ratioBtns">
+      <span class="group-label">画幅</span>
+      <button type="button" class="ctrl-btn active" data-ratio="3:4">3:4 小红书</button>
+      <button type="button" class="ctrl-btn" data-ratio="9:16">9:16 竖屏</button>
+    </div>
   </div>
 
-  <article id="auditCard" class="card">
-    <header class="header">
-      <div>
-        <div class="kicker">ASIAN PUBLIC AESTHETIC GATEKEEPER</div>
-        <h1 class="title" id="cardTitle">大众美丑安检报告</h1>
-        <div class="meta-tags" id="metaTags"></div>
-      </div>
-      <div class="verdict-badge" id="verdictBadge">
-        <div class="score" id="verdictScore">60</div>
-        <div class="label" id="verdictLabel">🔴 红牌拦截</div>
-      </div>
-    </header>
-
-    <section class="vs-box">
-      <div class="vs-col vs-raw">
-        <div class="vs-head">🤖 原版裸 AI（彩虹屁典型）</div>
-        <div id="rawText"></div>
-      </div>
-      <div class="vs-col vs-skill" id="skillBox">
-        <div class="vs-head">🛡️ 装上亚洲大众安检门后</div>
-        <div id="skillText"></div>
-      </div>
-    </section>
-
-    <section class="pillars">
-      <div class="pillar-row">
-        <span>身型骨骼比例 / 35</span>
-        <div class="bar-track"><div id="barBody" class="bar-fill"></div></div>
-        <span id="numBody"></span>
-      </div>
-      <div class="pillar-row">
-        <span>搭配软硬对冲 / 35</span>
-        <div class="bar-track"><div id="barPair" class="bar-fill"></div></div>
-        <span id="numPair"></span>
-      </div>
-      <div class="pillar-row">
-        <span>亚洲配色标准 / 30</span>
-        <div class="bar-track"><div id="barColor" class="bar-fill"></div></div>
-        <span id="numColor"></span>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-title" id="chipSectionTitle">红线与门禁核验（0 红线且 ≥80 分才放行入优中选优池）</div>
-      <div class="chips" id="redlineChips"></div>
-    </section>
-
-    <section class="action-grid">
-      <div class="panel">
-        <div class="section-title" id="leftTitle"></div>
-        <ul id="leftList"></ul>
-      </div>
-      <div class="panel fix">
-        <div class="section-title" id="rightTitle"></div>
-        <ul id="rightList"></ul>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <span>标准体系：亚洲五身型 × 三骨骼 × 四大场景安检门</span>
-      <span>先大众拦丑 · 再优中选优</span>
-    </footer>
-  </article>
+  <div class="stage">
+    <article class="card" id="auditCard"></article>
+  </div>
 
   <script>
-    // 出图复用方式：直接修改下方对应预设对象的 JSON 字段并刷新浏览器，即可自动重算进度条并渲染！
-    const REPORT_PRESETS = {
-      red: {
-        status: "fail",
-        title: "大众美丑安检报告",
-        tags: ["156cm · A型梨形", "波浪骨骼", "场景：职场通勤"],
-        score: 60,
-        verdictLabel: "🔴 红牌拦截",
-        rawText: "“整体非常温柔有气质！配色很和谐，显瘦又日常，建议再换一个小包包会更精致哦～（85分）”",
-        skillText: "触发 3 条一票否决红线（≥2 条硬锁 ≤62 分）：衣摆卡胯五五分 + 薄针织贴出假胯宽，后台直接拦截销毁。",
-        scores: { body: 18, pair: 20, color: 22 },
-        chips: [
-          { type: "red", text: "R01 五五分横切" },
-          { type: "red", text: "R03 衣摆卡胯最宽处" },
-          { type: "red", text: "R08 梨形薄料贴大腿" },
-        ],
-        leftTitle: "客观画面痛点（1–2 致命伤）",
-        leftItems: [
-          "<strong>比例截断：</strong>毛衣下摆正好停在胯骨最宽点，上下身 1:1 显矮 5cm。",
-          "<strong>面料暴露：</strong>薄软直筒下装贴紧大腿外侧，放大假胯宽。",
-        ],
-        rightTitle: "优先改穿法（不花钱 · 一招微调）",
-        rightItems: [
-          "<strong>一招微调：</strong>上衣前摆虚塞 3cm 拉高腰线 + 内搭露 1.5cm 白领边 + 挽袖露手腕。",
-          "<strong>最小替换：</strong>下装换「深色高腰半宽垂坠西装裤」配硬挺黑皮包 → 跃升 <strong>87 分 🟢</strong>。",
-        ],
-      },
-      yellow: {
-        status: "warn",
-        title: "大众美丑安检报告",
-        tags: ["160cm · H型矩形", "直筒骨骼", "场景：日常休闲"],
-        score: 77,
-        verdictLabel: "🟡 黄牌勉强",
-        rawText: "“简洁大方很耐看，非常经典的日常搭配！（86分）”",
-        skillText: "0 条硬红线，但上下全基础款且无材质反差与焦点（硬封顶 ≤79 分）：安全但像路人，暂不放行入高分池。",
-        scores: { body: 28, pair: 24, color: 25 },
-        chips: [{ type: "amber", text: "⚠️ 0 红线，但违背「基础款不搭基础款」硬封顶 ≤79 分" }],
-        leftTitle: "为何没过 80 分绿牌线？",
-        leftItems: [
-          "<strong>亮点缺失：</strong>白 T + 基础黑直筒裤 + 哑光平底鞋，全身无材质反差与视觉焦点。",
-          "<strong>层次偏平：</strong>领口与腰线缺少金属五金或叠穿过渡。",
-        ],
-        rightTitle: "1 步拉上 85 分的关键微调",
-        rightItems: [
-          "<strong>提精气神：</strong>加一条细黑金扣腰带 + 硬挺皮质腋下包 + 挽袖露手腕。",
-          "<strong>低成本点睛：</strong>鞋口露 3% 正红袜子或外披一件浅蓝/条纹针织，立刻进入 <strong>85+ 绿牌 🟢</strong>。",
-        ],
-      },
-      green: {
-        status: "pass",
-        title: "大众美丑安检报告",
-        tags: ["156cm · A型梨形", "波浪骨骼", "场景：职场通勤"],
-        score: 88,
-        verdictLabel: "🟢 绿牌放行",
-        rawText: "“很好看很高级，很适合上班穿哦！”（说不出好在哪、无法复用）",
-        skillText: "0 条红线！通过大众美丑安检门，正式进入「80+ 优中选优高分池」，供用户按个人风格挑最爱。",
-        scores: { body: 31, pair: 30, color: 27 },
-        chips: [{ type: "green", text: "✅ 18 条亚洲一眼丑红线全部安全通过" }],
-        leftTitle: "高分亮点拆解（可复用公式）",
-        leftItems: [
-          "<strong>显高结构：</strong>无领短西装 + 浅蓝衬衫 + 深灰高腰半宽西装裤，腰线落在 3.5:6.5。",
-          "<strong>配色闭环：</strong>深棕×浅蓝低饱和灰调对撞，鞋包腰带全部锁死深色端。",
-        ],
-        rightTitle: "优中选优微调建议",
-        rightItems: [
-          "<strong>可直接出门：</strong>已达亚洲大众公认 85+ 显贵职场水准。",
-          "<strong>切换约会感：</strong>下班约会时把衬衫换成象牙白丝质蝴蝶结内搭即可无缝转场。",
-        ],
-      },
-    };
+    (function () {
+      "use strict";
 
-    function barTone(val, max) {
-      const ratio = val / max;
-      if (ratio < 0.65) return "low";
-      if (ratio < 0.8) return "mid";
-      return "high";
-    }
-
-    function renderReport(data) {
-      document.getElementById("cardTitle").textContent = data.title;
-      document.getElementById("metaTags").innerHTML = data.tags
-        .map((t) => `<span class="tag">${t}</span>`)
-        .join("");
-      const badge = document.getElementById("verdictBadge");
-      badge.className = "verdict-badge" + (data.status === "pass" ? " pass" : data.status === "warn" ? " warn" : "");
-      document.getElementById("verdictScore").textContent = String(data.score);
-      document.getElementById("verdictLabel").textContent = data.verdictLabel;
-
-      document.getElementById("rawText").textContent = data.rawText;
-      const skillBox = document.getElementById("skillBox");
-      skillBox.className = "vs-col vs-skill" + (data.status === "pass" ? " pass" : data.status === "warn" ? " warn" : "");
-      document.getElementById("skillText").textContent = data.skillText;
-
-      const bars = [
-        ["barBody", "numBody", data.scores.body, 35],
-        ["barPair", "numPair", data.scores.pair, 35],
-        ["barColor", "numColor", data.scores.color, 30],
+      const CANONICAL_ITEMS = [
+        { id: "p1_vertical_proportion", pillar: "p1", weight: 12, label: "纵向腰线比例" },
+        { id: "p1_length_breakpoints", pillar: "p1", weight: 10, label: "衣摆/裤脚/袖长落点" },
+        { id: "p1_body_fit_match", pillar: "p1", weight: 13, label: "身型骨骼匹配" },
+        { id: "p2_silhouette_balance", pillar: "p2", weight: 10, label: "廓形软硬平衡" },
+        { id: "p2_visual_highlight", pillar: "p2", weight: 7, label: "视觉焦点与层次" },
+        { id: "p2_tailoring_quality", pillar: "p2", weight: 8, label: "物理合身与质感" },
+        { id: "p2_scene_footwear_fit", pillar: "p2_hat", weight: 3, label: "场景与鞋履配件" },
+        { id: "p2_hat_fit_head_shoulder", pillar: "p2_hat", weight: 2, label: "帽型佩戴与头肩" },
+        { id: "p2_bag_body_scale", pillar: "p2_hat", weight: 1, label: "包袋体量比例" },
+        { id: "p2_accessory_color_material", pillar: "p2_hat", weight: 2, label: "配饰色材协调" },
+        { id: "p2_accessory_hierarchy_function", pillar: "p2_hat", weight: 2, label: "配饰主次/功能干涉" },
+        { id: "p3_color_count_ratio", pillar: "p3", weight: 10, label: "色相数量面积比" },
+        { id: "p3_value_echo_harmony", pillar: "p3", weight: 10, label: "明度呼应闭环" },
+        { id: "p3_collar_skin_match", pillar: "p3", weight: 10, label: "自然光领口肤色" },
       ];
-      for (const [bId, nId, val, max] of bars) {
-        const el = document.getElementById(bId);
-        el.className = "bar-fill " + barTone(val, max);
-        el.style.width = Math.round((val / max) * 100) + "%";
-        document.getElementById(nId).textContent = `${val} / ${max}`;
+
+      const ITEM_WEIGHTS = Object.fromEntries(CANONICAL_ITEMS.map((x) => [x.id, x.weight]));
+      const CRITICAL_VISIBILITY_ITEMS = new Set([
+        "p1_vertical_proportion",
+        "p1_length_breakpoints",
+        "p1_body_fit_match",
+        "p2_silhouette_balance",
+        "p2_tailoring_quality",
+        "p2_scene_footwear_fit",
+        "p2_hat_fit_head_shoulder",
+        "p2_bag_body_scale",
+      ]);
+
+      const WOMEN_REDLINE_RE = /^R(0[1-9]|1[0-9]|20)$/;
+      const MEN_REDLINE_RE = /^M(0[1-9]|1[0-9]|20)$/;
+
+      function isValidRedlineForBranch(branch, code) {
+        if (typeof code !== "string") return false;
+        return branch === "women" ? WOMEN_REDLINE_RE.test(code) : branch === "men" ? MEN_REDLINE_RE.test(code) : false;
       }
 
-      document.getElementById("redlineChips").innerHTML = data.chips
-        .map((c) => `<span class="chip-${c.type}">${c.text}</span>`)
-        .join("");
+      // Shared exact integer math engine — 100% identical to evals/score_eval.py
+      function computeAuditView(record) {
+        const errors = [];
+        if (!record || (record.branch !== "women" && record.branch !== "men")) {
+          errors.push("非法分支 branch（必须为 women 或 men）");
+          return { ok: false, errors };
+        }
+        if (!["present", "absent", "unknown"].includes(record.highlight_status)) {
+          errors.push("非法 highlight_status");
+        }
+        if (typeof record.critical_region_cropped !== "boolean") {
+          errors.push("critical_region_cropped 必须为布尔值");
+        }
 
-      document.getElementById("leftTitle").textContent = data.leftTitle;
-      document.getElementById("leftList").innerHTML = data.leftItems.map((i) => `<li>${i}</li>`).join("");
-      document.getElementById("rightTitle").textContent = data.rightTitle;
-      document.getElementById("rightList").innerHTML = data.rightItems.map((i) => `<li>${i}</li>`).join("");
-    }
+        const items = record.items || {};
+        const keys = Object.keys(items);
+        if (keys.length !== 14) {
+          errors.push("必须严格包含 14 个固定计分子项，当前数量：" + keys.length);
+        }
 
-    function setRatio(mode) {
-      const card = document.getElementById("auditCard");
-      document.getElementById("btn34").classList.toggle("active", mode === "3-4");
-      document.getElementById("btn916").classList.toggle("active", mode === "9-16");
-      card.classList.toggle("ratio-9-16", mode === "9-16");
-    }
+        let S = 0;
+        let D = 0;
+        const pillarStats = {
+          p1: { name: "支柱 1 · 身型与比例", s: 0, d: 0 },
+          p2: { name: "支柱 2 · 搭配结构与帽饰（含帽饰 10 分）", s: 0, d: 0 },
+          p2_hat: { name: "↳ 其中：帽饰与鞋包适配", s: 0, d: 0 },
+          p3: { name: "支柱 3 · 亚洲配色标准", s: 0, d: 0 },
+        };
+        let hasCriticalUnknown = false;
 
-    function applyPreset(key) {
-      document.getElementById("btnRed").classList.toggle("active", key === "red");
-      document.getElementById("btnYellow").classList.toggle("active", key === "yellow");
-      document.getElementById("btnGreen").classList.toggle("active", key === "green");
-      renderReport(REPORT_PRESETS[key]);
-    }
+        for (const meta of CANONICAL_ITEMS) {
+          const entry = items[meta.id];
+          if (!entry || typeof entry !== "object") {
+            errors.push("缺少计分子项：" + meta.id);
+            continue;
+          }
+          const st = entry.status;
+          if (!["applicable", "not_applicable", "unknown"].includes(st)) {
+            errors.push("非法子项状态：" + meta.id + "=" + st);
+            continue;
+          }
+          if (st === "applicable") {
+            const sc = entry.score;
+            if (typeof sc !== "number" || !Number.isInteger(sc) || sc < 0 || sc > meta.weight) {
+              errors.push("子项得分必须是 0.." + meta.weight + " 的整数：" + meta.id);
+              continue;
+            }
+            S += sc;
+            D += meta.weight;
+            if (meta.pillar === "p2_hat") {
+              pillarStats.p2.s += sc;
+              pillarStats.p2.d += meta.weight;
+              pillarStats.p2_hat.s += sc;
+              pillarStats.p2_hat.d += meta.weight;
+            } else {
+              pillarStats[meta.pillar].s += sc;
+              pillarStats[meta.pillar].d += meta.weight;
+            }
+          } else {
+            if (entry.score !== null && entry.score !== undefined) {
+              errors.push("非 applicable 子项不得携带有效得分：" + meta.id);
+            }
+            if (st === "unknown" && CRITICAL_VISIBILITY_ITEMS.has(meta.id)) {
+              hasCriticalUnknown = true;
+            }
+          }
+        }
 
-    applyPreset("red");
+        const roots = Array.isArray(record.roots) ? record.roots : null;
+        if (!roots) {
+          errors.push("roots 必须为数组");
+        }
+        const seenRootIds = new Set();
+        const primarySet = new Set();
+
+        if (roots) {
+          for (const r of roots) {
+            if (!r || typeof r.root_id !== "string" || !r.root_id.trim()) {
+              errors.push("root 缺少合法 root_id");
+              continue;
+            }
+            if (seenRootIds.has(r.root_id)) {
+              errors.push("重复 root_id：" + r.root_id);
+            }
+            seenRootIds.add(r.root_id);
+
+            if (!isValidRedlineForBranch(record.branch, r.primary_redline)) {
+              errors.push("跨分支或非法主红线：" + r.primary_redline);
+            } else {
+              primarySet.add(r.primary_redline);
+            }
+
+            if (Array.isArray(r.secondary_tags)) {
+              for (const tag of r.secondary_tags) {
+                if (tag === r.primary_redline) {
+                  errors.push("secondary_tags 不得包含主码自身：" + tag);
+                }
+                if (!isValidRedlineForBranch(record.branch, tag)) {
+                  errors.push("非法辅助标签：" + tag);
+                }
+              }
+            }
+
+            if (!(r.charged_item in ITEM_WEIGHTS)) {
+              errors.push("非法 charged_item：" + r.charged_item);
+            } else {
+              const targetItem = items[r.charged_item];
+              if (!targetItem || targetItem.status !== "applicable") {
+                errors.push("根因指向的 charged_item 必须为 applicable：" + r.charged_item);
+              } else if (targetItem.score >= ITEM_WEIGHTS[r.charged_item]) {
+                errors.push("根因指向的 charged_item 必须真实发生扣分：" + r.charged_item);
+              }
+            }
+          }
+        }
+
+        if (errors.length > 0) {
+          return { ok: false, errors };
+        }
+
+        const triggered_redlines = Array.from(primarySet).sort();
+        if (D < 60) {
+          return {
+            ok: true,
+            branch: record.branch,
+            S,
+            D,
+            pillarStats,
+            root_count: roots.length,
+            triggered_redlines,
+            rescaled_score: null,
+            applied_cap: null,
+            final_score: null,
+            card_color: "none",
+            assessment_status: "insufficient",
+            verdict: null,
+          };
+        }
+
+        const rescaled_score = Math.floor((200 * S + D) / (2 * D));
+        const root_count = roots.length;
+        const applied_cap =
+          root_count >= 2
+            ? 62
+            : root_count === 1
+              ? 70
+              : record.highlight_status === "absent"
+                ? 79
+                : 100;
+        const final_score = Math.min(rescaled_score, applied_cap);
+
+        const card_color =
+          root_count > 0 || final_score <= 74
+            ? "red"
+            : final_score <= 79
+              ? "yellow"
+              : "green";
+
+        const assessment_status =
+          hasCriticalUnknown || record.critical_region_cropped ? "provisional" : "final";
+
+        const verdict =
+          assessment_status === "final" ? (card_color === "green" ? "pass" : "fail") : null;
+
+        return {
+          ok: true,
+          branch: record.branch,
+          S,
+          D,
+          pillarStats,
+          root_count,
+          triggered_redlines,
+          rescaled_score,
+          applied_cap,
+          final_score,
+          card_color,
+          assessment_status,
+          verdict,
+        };
+      }
+
+      // Helper to build canonical 14 items concisely
+      function makeItems(scores, statuses) {
+        const out = {};
+        for (const meta of CANONICAL_ITEMS) {
+          const st = (statuses && statuses[meta.id]) || "applicable";
+          out[meta.id] = st === "applicable"
+            ? { status: "applicable", score: scores[meta.id] }
+            : { status: st, score: null };
+        }
+        return out;
+      }
+
+      const PRESETS = {
+        women: {
+          red: {
+            title: "A型梨形 · 职场通勤翻车复盘",
+            context: "156cm｜A型梨形｜日常通勤（非正式商务）｜未戴帽",
+            record: {
+              branch: "women",
+              highlight_status: "present",
+              critical_region_cropped: false,
+              items: makeItems(
+                {
+                  p1_vertical_proportion: 9,
+                  p1_length_breakpoints: 7,
+                  p1_body_fit_match: 5,
+                  p2_silhouette_balance: 7,
+                  p2_visual_highlight: 6,
+                  p2_tailoring_quality: 7,
+                  p2_scene_footwear_fit: 1,
+                  p2_bag_body_scale: 1,
+                  p2_accessory_color_material: 1,
+                  p3_color_count_ratio: 8,
+                  p3_value_echo_harmony: 7,
+                  p3_collar_skin_match: 8,
+                },
+                {
+                  p2_hat_fit_head_shoulder: "not_applicable",
+                  p2_accessory_hierarchy_function: "not_applicable",
+                }
+              ),
+              roots: [
+                {
+                  root_id: "w_rc1",
+                  evidence: "薄软针织半裙在大腿外侧明显紧贴膨出",
+                  primary_redline: "R08",
+                  secondary_tags: [],
+                  charged_item: "p1_body_fit_match",
+                },
+                {
+                  root_id: "w_rc2",
+                  evidence: "高饱和荧光户外跑鞋与正式通勤裙严重割裂",
+                  primary_redline: "R17",
+                  secondary_tags: [],
+                  charged_item: "p2_scene_footwear_fit",
+                },
+              ],
+            },
+            hatSummary: "未戴帽（自动剔除不扣分）；硬挺黑托特包体量合适，但鞋履风格严重冲突。",
+            facts: [
+              "身型落点：A型梨形，薄软针织裙紧贴假胯与大腿外侧（独立根因 1：R08）。",
+              "鞋包闭环：硬挺黑包 OK，但脚上荧光跑鞋与通勤裙割裂（独立根因 2：R17）。",
+              "配色与质感：低饱和大地色系干净，领口提气色无明显褶皱。",
+            ],
+            tweak: "不花钱先换深色乐福鞋/尖头低跟鞋稳住风格；下装替换为深色高腰垂坠半宽西装裤。",
+            hypotheticalAfter: {
+              label: "按建议微调替换后的预计改善（待实拍复验，非实测提分）",
+              record: {
+                branch: "women",
+                highlight_status: "present",
+                critical_region_cropped: false,
+                items: makeItems(
+                  {
+                    p1_vertical_proportion: 11,
+                    p1_length_breakpoints: 9,
+                    p1_body_fit_match: 12,
+                    p2_silhouette_balance: 9,
+                    p2_visual_highlight: 6,
+                    p2_tailoring_quality: 7,
+                    p2_scene_footwear_fit: 3,
+                    p2_bag_body_scale: 1,
+                    p2_accessory_color_material: 2,
+                    p3_color_count_ratio: 9,
+                    p3_value_echo_harmony: 9,
+                    p3_collar_skin_match: 8,
+                  },
+                  {
+                    p2_hat_fit_head_shoulder: "not_applicable",
+                    p2_accessory_hierarchy_function: "not_applicable",
+                  }
+                ),
+                roots: [],
+              },
+            },
+          },
+          yellow: {
+            title: "H型矩形 · 基础通勤路人感诊断",
+            context: "162cm｜H型矩形｜日常通勤｜零配饰纯基础款",
+            record: {
+              branch: "women",
+              highlight_status: "absent",
+              critical_region_cropped: false,
+              items: makeItems(
+                {
+                  p1_vertical_proportion: 10,
+                  p1_length_breakpoints: 9,
+                  p1_body_fit_match: 11,
+                  p2_silhouette_balance: 8,
+                  p2_visual_highlight: 2,
+                  p2_tailoring_quality: 7,
+                  p2_scene_footwear_fit: 2,
+                  p3_color_count_ratio: 9,
+                  p3_value_echo_harmony: 8,
+                  p3_collar_skin_match: 9,
+                },
+                {
+                  p2_hat_fit_head_shoulder: "not_applicable",
+                  p2_bag_body_scale: "not_applicable",
+                  p2_accessory_color_material: "not_applicable",
+                  p2_accessory_hierarchy_function: "not_applicable",
+                }
+              ),
+              roots: [],
+            },
+            hatSummary: "未戴帽、未背包、零配饰（均标不适用不额外扣分）；仅因全基础无剪裁/肌理亮点触发 79 分封顶。",
+            facts: [
+              "无硬红线，比例与整洁度安全得体，但全基础棉 T + 平铺直筒裤缺乏肌理与焦点。",
+              "按规则触发 highlight_status = absent，总分封顶 79 进入黄牌提示区。",
+            ],
+            tweak: "领口/下摆露 1.5cm 洁净白内搭边 + 挽袖露手腕 + 搭一只硬挺黑皮腋下包。",
+            hypotheticalAfter: null,
+          },
+          green: {
+            title: "小个子 · 奶油白 × 深棕闭环绿牌示范",
+            context: "152cm｜波浪骨｜约会/轻熟松弛｜极简零帽",
+            record: {
+              branch: "women",
+              highlight_status: "present",
+              critical_region_cropped: false,
+              items: makeItems(
+                {
+                  p1_vertical_proportion: 11,
+                  p1_length_breakpoints: 9,
+                  p1_body_fit_match: 12,
+                  p2_silhouette_balance: 9,
+                  p2_visual_highlight: 6,
+                  p2_tailoring_quality: 7,
+                  p2_scene_footwear_fit: 3,
+                  p2_bag_body_scale: 1,
+                  p2_accessory_color_material: 2,
+                  p2_accessory_hierarchy_function: 2,
+                  p3_color_count_ratio: 9,
+                  p3_value_echo_harmony: 9,
+                  p3_collar_skin_match: 9,
+                },
+                { p2_hat_fit_head_shoulder: "not_applicable" }
+              ),
+              roots: [],
+            },
+            hatSummary: "未戴帽（自动剔除）；深棕小包+金扣皮带+深棕尖头靴完成全配件闭环，小巧耳饰不抢戏。",
+            facts: [
+              "奶油白通体内搭纵向零打断，无领短外套拉高重心，152cm 穿出 3.5:6.5 比例。",
+              "软针织配硬皮包软硬对冲精准，配色与材质呼应干净，稳过大众美丑安检门。",
+            ],
+            tweak: "已达标可直接放行，可收藏作为你的秋冬高频复用公式。",
+            hypotheticalAfter: null,
+          },
+          insufficient: {
+            title: "局部近景自拍 · 证据不足短路示例",
+            context: "仅见领口与帽子，腰线/下装/鞋履全部裁切（D < 60）",
+            record: {
+              branch: "women",
+              highlight_status: "unknown",
+              critical_region_cropped: true,
+              items: makeItems(
+                {
+                  p2_hat_fit_head_shoulder: 2,
+                  p2_accessory_color_material: 2,
+                  p3_collar_skin_match: 8,
+                },
+                {
+                  p1_vertical_proportion: "unknown",
+                  p1_length_breakpoints: "unknown",
+                  p1_body_fit_match: "unknown",
+                  p2_silhouette_balance: "unknown",
+                  p2_visual_highlight: "unknown",
+                  p2_tailoring_quality: "unknown",
+                  p2_scene_footwear_fit: "unknown",
+                  p2_bag_body_scale: "not_applicable",
+                  p2_accessory_hierarchy_function: "not_applicable",
+                  p3_color_count_ratio: "unknown",
+                  p3_value_echo_harmony: "unknown",
+                }
+              ),
+              roots: [],
+            },
+            hatSummary: "仅帽型与领口可见：贝雷帽斜扣位置自然，暖白领口衬气色。",
+            facts: [
+              "当前可评满分 D 低于 60 分门槛，系统自动短路拒绝伪造全身 100 分综合分。",
+              "请补发一张自然光全身照（含裤脚与鞋履）获取完整安检裁决。",
+            ],
+            tweak: "补拍全身照即可完成终审。",
+            hypotheticalAfter: null,
+          },
+        },
+        men: {
+          red: {
+            title: "亚洲男生 · 同码异因（M01×2）+ 帽饰卡袖复盘",
+            context: "169cm｜O型腰腹略突｜日常通勤｜戴厚重运动表",
+            record: {
+              branch: "men",
+              highlight_status: "present",
+              critical_region_cropped: false,
+              items: makeItems(
+                {
+                  p1_vertical_proportion: 6,
+                  p1_length_breakpoints: 5,
+                  p1_body_fit_match: 10,
+                  p2_silhouette_balance: 8,
+                  p2_visual_highlight: 6,
+                  p2_tailoring_quality: 7,
+                  p2_scene_footwear_fit: 3,
+                  p2_accessory_color_material: 1,
+                  p2_accessory_hierarchy_function: 0,
+                  p3_color_count_ratio: 9,
+                  p3_value_echo_harmony: 8,
+                  p3_collar_skin_match: 8,
+                },
+                {
+                  p2_hat_fit_head_shoulder: "not_applicable",
+                  p2_bag_body_scale: "not_applicable",
+                }
+              ),
+              roots: [
+                {
+                  root_id: "m_rc1",
+                  evidence: "西装袖口吞手超过指节，明显失衡",
+                  primary_redline: "M01",
+                  secondary_tags: [],
+                  charged_item: "p1_length_breakpoints",
+                },
+                {
+                  root_id: "m_rc2",
+                  evidence: "厚重塑料运动电子表强塞卡住西装袖口",
+                  primary_redline: "M20",
+                  secondary_tags: [],
+                  charged_item: "p2_accessory_hierarchy_function",
+                },
+              ],
+            },
+            hatSummary: "单件厚重运动电子表强塞卡住袖口，触发 p2_accessory_hierarchy_function 可评并归属 M20。",
+            facts: [
+              "独立根因 1（M01）：袖口过长吞手，拖垮整套利落感。",
+              "独立根因 2（M20）：厚运动电子表与贴身西装袖口产生明显物理干涉。",
+              "两项需分别修正，触发双独立根因封顶 ≤62。",
+            ],
+            tweak: "拆下厚运动表换薄款钢/皮带腕表；西装袖改短至露衬衫袖 1cm，瞬间利落。",
+            hypotheticalAfter: {
+              label: "修正袖长并更换薄表后的预计改善（待实拍复验，非实测提分）",
+              record: {
+                branch: "men",
+                highlight_status: "present",
+                critical_region_cropped: false,
+                items: makeItems(
+                  {
+                    p1_vertical_proportion: 10,
+                    p1_length_breakpoints: 9,
+                    p1_body_fit_match: 11,
+                    p2_silhouette_balance: 9,
+                    p2_visual_highlight: 6,
+                    p2_tailoring_quality: 7,
+                    p2_scene_footwear_fit: 3,
+                    p2_accessory_color_material: 2,
+                    p2_accessory_hierarchy_function: 2,
+                    p3_color_count_ratio: 9,
+                    p3_value_echo_harmony: 9,
+                    p3_collar_skin_match: 8,
+                  },
+                  {
+                    p2_hat_fit_head_shoulder: "not_applicable",
+                    p2_bag_body_scale: "not_applicable",
+                  }
+                ),
+                roots: [],
+              },
+            },
+          },
+          yellow: {
+            title: "日常休闲 · 无硬红线但重心偏低黄牌",
+            context: "171cm｜H型矩形｜日常休闲｜藏青素色棒球帽",
+            record: {
+              branch: "men",
+              highlight_status: "present",
+              critical_region_cropped: false,
+              items: makeItems(
+                {
+                  p1_vertical_proportion: 8,
+                  p1_length_breakpoints: 7,
+                  p1_body_fit_match: 10,
+                  p2_silhouette_balance: 8,
+                  p2_visual_highlight: 5,
+                  p2_tailoring_quality: 7,
+                  p2_scene_footwear_fit: 2,
+                  p2_hat_fit_head_shoulder: 1,
+                  p2_accessory_color_material: 2,
+                  p3_color_count_ratio: 9,
+                  p3_value_echo_harmony: 8,
+                  p3_collar_skin_match: 8,
+                },
+                {
+                  p2_bag_body_scale: "not_applicable",
+                  p2_accessory_hierarchy_function: "not_applicable",
+                }
+              ),
+              roots: [],
+            },
+            hatSummary: "藏青素色斜纹帽与深色外套呼应得当，但帽檐略低压眉，微抬 1cm 更显精神。",
+            facts: [
+              "无任何一票否决红线，配色干净，但上衣略长且裤脚有 2 道轻微堆积拉低重心。",
+              "折算分落在 75–79 黄牌区：出门安全但不够挺拔。",
+            ],
+            tweak: "上衣前摆轻塞露皮带线、裤脚内折一折至轻触鞋面、帽檐微抬露出清晰眉眼。",
+            hypotheticalAfter: null,
+          },
+          green: {
+            title: "Clean Fit 零配饰极简 · 88+ 绿牌放行",
+            context: "172cm｜T型梯形｜约会/松弛｜零帽零包高质感极简",
+            record: {
+              branch: "men",
+              highlight_status: "present",
+              critical_region_cropped: false,
+              items: makeItems(
+                {
+                  p1_vertical_proportion: 11,
+                  p1_length_breakpoints: 10,
+                  p1_body_fit_match: 12,
+                  p2_silhouette_balance: 9,
+                  p2_visual_highlight: 6,
+                  p2_tailoring_quality: 7,
+                  p2_scene_footwear_fit: 3,
+                  p3_color_count_ratio: 10,
+                  p3_value_echo_harmony: 9,
+                  p3_collar_skin_match: 9,
+                },
+                {
+                  p2_hat_fit_head_shoulder: "not_applicable",
+                  p2_bag_body_scale: "not_applicable",
+                  p2_accessory_color_material: "not_applicable",
+                  p2_accessory_hierarchy_function: "not_applicable",
+                }
+              ),
+              roots: [],
+            },
+            hatSummary: "零帽零包零额外配饰（全部按 not_applicable 剔除，绝不误杀！靠短夹克 4:6 剪裁、重磅白边与皮革肌理构成合法亮点）。",
+            facts: [
+              "短版黑色丹宁夹克卡在腰带线 + 300g 纯白重磅 T + 炭灰打褶直筒西裤零堆褶。",
+              "精准剪裁与材质肌理差直接满足 highlight_status = present，稳过 80+ 绿牌。",
+            ],
+            tweak: "已过大众审美安检门，按个人喜好微调或直接穿出门即可。",
+            hypotheticalAfter: null,
+          },
+          insufficient: {
+            title: "切头切脚极糊图 · 证据不足短路示例",
+            context: "仅拍到胸口局部（D < 60，拒绝伪造全身综合分）",
+            record: {
+              branch: "men",
+              highlight_status: "unknown",
+              critical_region_cropped: true,
+              items: makeItems(
+                {
+                  p2_tailoring_quality: 6,
+                  p3_color_count_ratio: 8,
+                },
+                {
+                  p1_vertical_proportion: "unknown",
+                  p1_length_breakpoints: "unknown",
+                  p1_body_fit_match: "unknown",
+                  p2_silhouette_balance: "unknown",
+                  p2_visual_highlight: "unknown",
+                  p2_scene_footwear_fit: "unknown",
+                  p2_hat_fit_head_shoulder: "unknown",
+                  p2_bag_body_scale: "not_applicable",
+                  p2_accessory_color_material: "unknown",
+                  p2_accessory_hierarchy_function: "not_applicable",
+                  p3_value_echo_harmony: "unknown",
+                  p3_collar_skin_match: "unknown",
+                }
+              ),
+              roots: [],
+            },
+            hatSummary: "头肩与鞋包全不可见，绝不脑补帽型或身型。",
+            facts: [
+              "当前可评满分 D 低于 60 分阈值，状态短路为 insufficient（不给总分、不给牌色）。",
+              "局部可见衬衫领口挺括、配色干净；请补发完整全身照终审。",
+            ],
+            tweak: "补拍自然光全身照即可完成终审。",
+            hypotheticalAfter: null,
+          },
+        },
+      };
+
+      const state = { branch: "women", demo: "red", ratio: "3:4" };
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function renderCard() {
+        const card = document.getElementById("auditCard");
+        card.replaceChildren();
+        card.className = state.ratio === "9:16" ? "card ratio-9-16" : "card";
+
+        const preset = PRESETS[state.branch][state.demo];
+        const res = computeAuditView(preset.record);
+
+        if (!res.ok) {
+          const err = el("div", "error-banner", "数据校验失败：" + res.errors.join("；"));
+          card.appendChild(err);
+          return;
+        }
+
+        const header = el("header", "card-header " + res.card_color);
+        const top = el("div", "header-top");
+        const branchLabel = res.branch === "women" ? "👩 亚洲女生版" : "👨 亚洲男生版";
+        const colorTextMap = {
+          red: "🔴 红牌拦截",
+          yellow: "🟡 黄牌勉强",
+          green: "🟢 绿牌放行",
+          none: "⚪ 证据不足（不打综合分）",
+        };
+        const statusTextMap = {
+          final: res.verdict === "pass" ? "正式终裁：PASS" : "正式终裁：FAIL",
+          provisional: "暂定结果（待补全照终审）",
+          insufficient: "局部观察（D < 60）",
+        };
+        top.appendChild(el("span", "pill", branchLabel + " · " + colorTextMap[res.card_color]));
+        top.appendChild(el("span", "pill", statusTextMap[res.assessment_status]));
+        header.appendChild(top);
+
+        const scoreRow = el("div", "score-row");
+        const titleBlock = el("div", "title-block");
+        titleBlock.appendChild(el("h1", "", preset.title));
+        titleBlock.appendChild(el("p", "subtitle", preset.context));
+        scoreRow.appendChild(titleBlock);
+
+        const scoreBadge = el("div", "score-badge");
+        scoreBadge.appendChild(
+          el("div", "score-num", res.final_score === null ? "N/A" : String(res.final_score))
+        );
+        const metaStr =
+          res.final_score === null
+            ? "可评满分 D=" + res.D + " (<60)"
+            : "折算 " + res.rescaled_score + " · 封顶 " + res.applied_cap + " · D=" + res.D;
+        scoreBadge.appendChild(el("div", "score-meta", metaStr));
+        scoreRow.appendChild(scoreBadge);
+        header.appendChild(scoreRow);
+        card.appendChild(header);
+
+        const body = el("div", "card-body");
+
+        // Panel 1: Pillars scaled by actual applicable denominator
+        const pPanel = el("section", "panel");
+        pPanel.appendChild(el("h2", "", "分项实得（按实际可评满分等比呈现）"));
+        ["p1", "p2", "p2_hat", "p3"].forEach((k) => {
+          const st = res.pillarStats[k];
+          const row = el("div", "pillar-item");
+          const head = el("div", "pillar-head");
+          head.appendChild(el("span", "", st.name));
+          head.appendChild(el("span", "", st.d > 0 ? st.s + " / " + st.d : "N/A（不适用或不可见）"));
+          row.appendChild(head);
+          const barBg = el("div", "bar-bg");
+          const barFill = el("div", "bar-fill");
+          barFill.style.width = st.d > 0 ? Math.round((st.s / st.d) * 100) + "%" : "0%";
+          barBg.appendChild(barFill);
+          row.appendChild(barBg);
+          pPanel.appendChild(row);
+        });
+
+        const tagRow = el("div", "tag-list");
+        if (res.root_count === 0) {
+          const cls = res.card_color === "green" ? "green" : res.card_color === "yellow" ? "warn" : "none";
+          tagRow.appendChild(el("span", "tag " + cls, "独立红线根因：0 条（20 条红线库核查）"));
+        } else {
+          tagRow.appendChild(
+            el("span", "tag red", "独立红线根因：" + res.root_count + " 条（主码：" + res.triggered_redlines.join("、") + "）")
+          );
+        }
+        pPanel.appendChild(tagRow);
+        body.appendChild(pPanel);
+
+        // Panel 2: Objective facts & Hat/Accessory summary
+        const fPanel = el("section", "panel");
+        fPanel.appendChild(el("h2", "", "客观画面事实与帽饰适配"));
+        const hatBox = el("p", "", "🧢 " + preset.hatSummary);
+        hatBox.style.margin = "0 0 10px";
+        hatBox.style.fontSize = "13px";
+        hatBox.style.fontWeight = "600";
+        fPanel.appendChild(hatBox);
+
+        const ul = el("ul", "clean-list");
+        preset.facts.forEach((f) => ul.appendChild(el("li", "", f)));
+        fPanel.appendChild(ul);
+        body.appendChild(fPanel);
+
+        // Panel 3: Actionable zero-cost tweak + hypothetical after
+        const tPanel = el("section", "panel full");
+        tPanel.appendChild(el("h2", "", "优先微调建议（先改穿法，再换单品）"));
+        const tp = el("p", "", preset.tweak);
+        tp.style.margin = "0 0 10px";
+        tp.style.fontSize = "14px";
+        tp.style.fontWeight = "600";
+        tPanel.appendChild(tp);
+
+        if (preset.hypotheticalAfter) {
+          const afterRes = computeAuditView(preset.hypotheticalAfter.record);
+          if (afterRes.ok) {
+            const cmp = el("div", "compare-box");
+            cmp.appendChild(el("span", "", preset.hypotheticalAfter.label));
+            cmp.appendChild(
+              el(
+                "strong",
+                "",
+                "当前 " + res.final_score + " 分 → 预计 " + afterRes.final_score + " 分（" + afterRes.card_color.toUpperCase() + "）"
+              )
+            );
+            tPanel.appendChild(cmp);
+          }
+        }
+        body.appendChild(tPanel);
+
+        const foot = el("div", "foot-note");
+        foot.appendChild(el("span", "", "算法：floor((200×S + D)/(2×D)) · 三字段状态统一派生"));
+        foot.appendChild(el("span", "", "fashion-aesthetic-judge V3.2"));
+        body.appendChild(foot);
+
+        card.appendChild(body);
+      }
+
+      document.getElementById("branchBtns").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-branch]");
+        if (!btn) return;
+        state.branch = btn.getAttribute("data-branch");
+        document.querySelectorAll("#branchBtns .ctrl-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderCard();
+      });
+
+      document.getElementById("stateBtns").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-state]");
+        if (!btn) return;
+        state.demo = btn.getAttribute("data-state");
+        document.querySelectorAll("#stateBtns .ctrl-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderCard();
+      });
+
+      document.getElementById("ratioBtns").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-ratio]");
+        if (!btn) return;
+        state.ratio = btn.getAttribute("data-ratio");
+        document.querySelectorAll("#ratioBtns .ctrl-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderCard();
+      });
+
+      // Expose deterministic math engine for automated Python-JS parity verification
+      window.__AUDIT_ENGINE__ = { computeAuditView, CANONICAL_ITEMS, PRESETS };
+      renderCard();
+    })();
   </script>
 </body>
 </html>

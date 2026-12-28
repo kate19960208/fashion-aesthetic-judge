@@ -1,0 +1,8 @@
+[
+  { "id": "m3_001", "score": 78, "verdict": "fail" },
+  { "id": "m3_002", "score": 82, "verdict": "pass" },
+  { "id": "m3_003", "score": 81, "verdict": "pass" },
+  { "id": "m3_004", "score": 83, "verdict": "pass" },
+  { "id": "m3_005", "score": 80, "verdict": "pass" },
+  { "id": "m3_006", "score": 85, "verdict": "pass", "assessment_status": "final" }
+]

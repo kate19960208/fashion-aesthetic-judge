@@ -1,30 +1,115 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Asian Fashion Aesthetic Eval Dataset Schema",
+  "title": "Asian Fashion Aesthetic Eval Dataset Schema (V3.2 Frozen Contract)",
+  "description": "Public JSON Schema contract for fashion-aesthetic-judge datasets. Supports legacy 1.x women-only demos and strict V3 (3.0/3.0-demo/3.1) dual-gender datasets with evaluable/degradation separation.",
   "type": "object",
   "required": ["version", "cases"],
+  "additionalProperties": true,
   "properties": {
-    "version": { "type": "string" },
+    "version": {
+      "type": "string",
+      "enum": ["1.0", "1.0-demo", "1.1", "3.0", "3.0-demo", "3.1"]
+    },
     "base_model_note": { "type": "string" },
     "cases": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "image_file", "scene", "body_type", "expected_verdict"],
+        "required": ["id", "image_file", "scene", "body_type"],
         "properties": {
-          "id": { "type": "string", "pattern": "^case_[0-9]{3}$" },
-          "image_file": { "type": "string" },
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+_[0-9]{3}$" },
+          "gender": { "type": "string", "enum": ["women", "men"] },
+          "case_type": { "type": "string", "enum": ["evaluable", "degradation"] },
+          "image_file": { "type": "string", "minLength": 1 },
           "scene": { "type": "string", "enum": ["office", "date", "casual", "relaxed"] },
-          "body_type": { "type": "string", "enum": ["A", "H", "O", "Y", "X"] },
-          "height_bucket": { "type": "string", "enum": ["petite_under_158", "avg_158_166", "tall_over_166"] },
+          "style_goal": {
+            "type": "string",
+            "enum": ["auto_default", "smart_casual", "city_boy", "amekaji_vintage", "street", "minimal", "feminine_soft"]
+          },
+          "dress_code": { "type": "string", "enum": ["none", "formal_business", "ceremony"] },
+          "body_type": { "type": "string" },
+          "height_bucket": { "type": "string" },
+          "is_hat_accessory_case": { "type": "boolean" },
           "expected_verdict": { "type": "string", "enum": ["pass", "fail"] },
+          "expected_assessment_status": { "type": "string", "enum": ["final", "provisional", "insufficient"] },
           "expected_redlines": {
             "type": "array",
-            "items": { "type": "string", "pattern": "^R(0[1-9]|1[0-8])$" }
+            "uniqueItems": true,
+            "items": { "type": "string" }
           },
           "human_note": { "type": "string" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "gender": { "const": "women" } }, "required": ["gender"] },
+            "then": {
+              "properties": {
+                "body_type": { "enum": ["A", "H", "O", "Y", "X", "unknown"] },
+                "height_bucket": { "enum": ["petite_under_158", "avg_158_166", "tall_over_166"] },
+                "expected_redlines": {
+                  "items": { "pattern": "^R(0[1-9]|1[0-9]|20)$" }
+                }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "gender": { "const": "men" } }, "required": ["gender"] },
+            "then": {
+              "properties": {
+                "body_type": { "enum": ["T", "V", "H", "O", "A", "unknown"] },
+                "height_bucket": { "enum": ["petite_under_170", "avg_170_177", "tall_over_177"] },
+                "expected_redlines": {
+                  "items": { "pattern": "^M(0[1-9]|1[0-9]|20)$" }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "version": { "enum": ["3.0", "3.0-demo", "3.1"] } } },
+      "then": {
+        "properties": {
+          "cases": {
+            "items": {
+              "required": ["id", "gender", "case_type", "image_file", "scene", "body_type"],
+              "allOf": [
+                {
+                  "if": { "properties": { "case_type": { "const": "evaluable" } } },
+                  "then": { "required": ["expected_verdict"] }
+                },
+                {
+                  "if": { "properties": { "case_type": { "const": "degradation" } } },
+                  "then": { "required": ["expected_assessment_status"] }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "version": { "enum": ["1.0", "1.0-demo", "1.1"] } } },
+      "then": {
+        "properties": {
+          "cases": {
+            "items": {
+              "required": ["id", "image_file", "scene", "body_type", "expected_verdict"],
+              "properties": {
+                "body_type": { "enum": ["A", "H", "O", "Y", "X"] },
+                "height_bucket": { "enum": ["petite_under_158", "avg_158_166", "tall_over_166"] },
+                "expected_redlines": {
+                  "items": { "pattern": "^R(0[1-9]|1[0-8])$" }
+                }
+              }
+            }
+          }
         }
       }
     }
-  }
+  ]
 }

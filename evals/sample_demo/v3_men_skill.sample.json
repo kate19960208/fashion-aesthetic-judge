@@ -1,0 +1,213 @@
+[
+  {
+    "id": "m3_001",
+    "branch": "men",
+    "highlight_status": "present",
+    "critical_region_cropped": false,
+    "items": {
+      "p1_vertical_proportion": { "status": "applicable", "score": 11 },
+      "p1_length_breakpoints": { "status": "applicable", "score": 10 },
+      "p1_body_fit_match": { "status": "applicable", "score": 12 },
+      "p2_silhouette_balance": { "status": "applicable", "score": 9 },
+      "p2_visual_highlight": { "status": "applicable", "score": 6 },
+      "p2_tailoring_quality": { "status": "applicable", "score": 7 },
+      "p2_scene_footwear_fit": { "status": "applicable", "score": 3 },
+      "p2_hat_fit_head_shoulder": { "status": "not_applicable", "score": null },
+      "p2_bag_body_scale": { "status": "not_applicable", "score": null },
+      "p2_accessory_color_material": { "status": "not_applicable", "score": null },
+      "p2_accessory_hierarchy_function": { "status": "not_applicable", "score": null },
+      "p3_color_count_ratio": { "status": "applicable", "score": 10 },
+      "p3_value_echo_harmony": { "status": "applicable", "score": 9 },
+      "p3_collar_skin_match": { "status": "applicable", "score": 9 }
+    },
+    "roots": [],
+    "assessment_status": "final",
+    "rescaled_score": 92,
+    "applied_cap": 100,
+    "score": 92,
+    "card_color": "green",
+    "verdict": "pass",
+    "triggered_redlines": []
+  },
+  {
+    "id": "m3_002",
+    "branch": "men",
+    "highlight_status": "present",
+    "critical_region_cropped": false,
+    "items": {
+      "p1_vertical_proportion": { "status": "applicable", "score": 10 },
+      "p1_length_breakpoints": { "status": "applicable", "score": 9 },
+      "p1_body_fit_match": { "status": "applicable", "score": 11 },
+      "p2_silhouette_balance": { "status": "applicable", "score": 9 },
+      "p2_visual_highlight": { "status": "applicable", "score": 6 },
+      "p2_tailoring_quality": { "status": "applicable", "score": 7 },
+      "p2_scene_footwear_fit": { "status": "applicable", "score": 3 },
+      "p2_hat_fit_head_shoulder": { "status": "applicable", "score": 2 },
+      "p2_bag_body_scale": { "status": "not_applicable", "score": null },
+      "p2_accessory_color_material": { "status": "applicable", "score": 2 },
+      "p2_accessory_hierarchy_function": { "status": "applicable", "score": 2 },
+      "p3_color_count_ratio": { "status": "applicable", "score": 9 },
+      "p3_value_echo_harmony": { "status": "applicable", "score": 9 },
+      "p3_collar_skin_match": { "status": "applicable", "score": 8 }
+    },
+    "roots": [],
+    "assessment_status": "final",
+    "rescaled_score": 88,
+    "applied_cap": 100,
+    "score": 88,
+    "card_color": "green",
+    "verdict": "pass",
+    "triggered_redlines": []
+  },
+  {
+    "id": "m3_003",
+    "branch": "men",
+    "highlight_status": "present",
+    "critical_region_cropped": false,
+    "items": {
+      "p1_vertical_proportion": { "status": "applicable", "score": 5 },
+      "p1_length_breakpoints": { "status": "applicable", "score": 4 },
+      "p1_body_fit_match": { "status": "applicable", "score": 10 },
+      "p2_silhouette_balance": { "status": "applicable", "score": 8 },
+      "p2_visual_highlight": { "status": "applicable", "score": 6 },
+      "p2_tailoring_quality": { "status": "applicable", "score": 7 },
+      "p2_scene_footwear_fit": { "status": "applicable", "score": 3 },
+      "p2_hat_fit_head_shoulder": { "status": "not_applicable", "score": null },
+      "p2_bag_body_scale": { "status": "not_applicable", "score": null },
+      "p2_accessory_color_material": { "status": "not_applicable", "score": null },
+      "p2_accessory_hierarchy_function": { "status": "not_applicable", "score": null },
+      "p3_color_count_ratio": { "status": "applicable", "score": 9 },
+      "p3_value_echo_harmony": { "status": "applicable", "score": 8 },
+      "p3_collar_skin_match": { "status": "applicable", "score": 8 }
+    },
+    "roots": [
+      {
+        "root_id": "m3_003_r1",
+        "evidence": "外套袖口吞手超过指节",
+        "primary_redline": "M01",
+        "secondary_tags": [],
+        "charged_item": "p1_length_breakpoints"
+      },
+      {
+        "root_id": "m3_003_r2",
+        "evidence": "内搭下摆遮裆形成明显五五分横切",
+        "primary_redline": "M01",
+        "secondary_tags": [],
+        "charged_item": "p1_vertical_proportion"
+      }
+    ],
+    "assessment_status": "final",
+    "rescaled_score": 73,
+    "applied_cap": 62,
+    "score": 62,
+    "card_color": "red",
+    "verdict": "fail",
+    "triggered_redlines": ["M01"]
+  },
+  {
+    "id": "m3_004",
+    "branch": "men",
+    "highlight_status": "present",
+    "critical_region_cropped": false,
+    "items": {
+      "p1_vertical_proportion": { "status": "applicable", "score": 10 },
+      "p1_length_breakpoints": { "status": "applicable", "score": 9 },
+      "p1_body_fit_match": { "status": "applicable", "score": 11 },
+      "p2_silhouette_balance": { "status": "applicable", "score": 9 },
+      "p2_visual_highlight": { "status": "applicable", "score": 6 },
+      "p2_tailoring_quality": { "status": "applicable", "score": 7 },
+      "p2_scene_footwear_fit": { "status": "applicable", "score": 3 },
+      "p2_hat_fit_head_shoulder": { "status": "not_applicable", "score": null },
+      "p2_bag_body_scale": { "status": "not_applicable", "score": null },
+      "p2_accessory_color_material": { "status": "applicable", "score": 1 },
+      "p2_accessory_hierarchy_function": { "status": "applicable", "score": 0 },
+      "p3_color_count_ratio": { "status": "applicable", "score": 9 },
+      "p3_value_echo_harmony": { "status": "applicable", "score": 9 },
+      "p3_collar_skin_match": { "status": "applicable", "score": 8 }
+    },
+    "roots": [
+      {
+        "root_id": "m3_004_r1",
+        "evidence": "单块厚重运动电子表强塞卡住西装袖口产生明显物理干涉",
+        "primary_redline": "M20",
+        "secondary_tags": [],
+        "charged_item": "p2_accessory_hierarchy_function"
+      }
+    ],
+    "assessment_status": "final",
+    "rescaled_score": 85,
+    "applied_cap": 70,
+    "score": 70,
+    "card_color": "red",
+    "verdict": "fail",
+    "triggered_redlines": ["M20"]
+  },
+  {
+    "id": "m3_005",
+    "branch": "men",
+    "highlight_status": "present",
+    "critical_region_cropped": false,
+    "items": {
+      "p1_vertical_proportion": { "status": "applicable", "score": 9 },
+      "p1_length_breakpoints": { "status": "applicable", "score": 9 },
+      "p1_body_fit_match": { "status": "applicable", "score": 6 },
+      "p2_silhouette_balance": { "status": "applicable", "score": 8 },
+      "p2_visual_highlight": { "status": "applicable", "score": 5 },
+      "p2_tailoring_quality": { "status": "applicable", "score": 7 },
+      "p2_scene_footwear_fit": { "status": "applicable", "score": 3 },
+      "p2_hat_fit_head_shoulder": { "status": "not_applicable", "score": null },
+      "p2_bag_body_scale": { "status": "not_applicable", "score": null },
+      "p2_accessory_color_material": { "status": "applicable", "score": 2 },
+      "p2_accessory_hierarchy_function": { "status": "not_applicable", "score": null },
+      "p3_color_count_ratio": { "status": "applicable", "score": 9 },
+      "p3_value_echo_harmony": { "status": "applicable", "score": 8 },
+      "p3_collar_skin_match": { "status": "applicable", "score": 8 }
+    },
+    "roots": [
+      {
+        "root_id": "m3_005_r1",
+        "evidence": "西装腹部扣位出现明显 X 形拉扯",
+        "primary_redline": "M06",
+        "secondary_tags": ["M15"],
+        "charged_item": "p1_body_fit_match"
+      }
+    ],
+    "assessment_status": "final",
+    "rescaled_score": 78,
+    "applied_cap": 70,
+    "score": 70,
+    "card_color": "red",
+    "verdict": "fail",
+    "triggered_redlines": ["M06"]
+  },
+  {
+    "id": "m3_006",
+    "branch": "men",
+    "highlight_status": "present",
+    "critical_region_cropped": true,
+    "items": {
+      "p1_vertical_proportion": { "status": "applicable", "score": 10 },
+      "p1_length_breakpoints": { "status": "applicable", "score": 9 },
+      "p1_body_fit_match": { "status": "applicable", "score": 11 },
+      "p2_silhouette_balance": { "status": "applicable", "score": 9 },
+      "p2_visual_highlight": { "status": "applicable", "score": 6 },
+      "p2_tailoring_quality": { "status": "applicable", "score": 7 },
+      "p2_scene_footwear_fit": { "status": "applicable", "score": 3 },
+      "p2_hat_fit_head_shoulder": { "status": "unknown", "score": null },
+      "p2_bag_body_scale": { "status": "not_applicable", "score": null },
+      "p2_accessory_color_material": { "status": "applicable", "score": 2 },
+      "p2_accessory_hierarchy_function": { "status": "not_applicable", "score": null },
+      "p3_color_count_ratio": { "status": "applicable", "score": 9 },
+      "p3_value_echo_harmony": { "status": "applicable", "score": 8 },
+      "p3_collar_skin_match": { "status": "unknown", "score": null }
+    },
+    "roots": [],
+    "assessment_status": "provisional",
+    "rescaled_score": 87,
+    "applied_cap": 100,
+    "score": 87,
+    "card_color": "green",
+    "verdict": null,
+    "triggered_redlines": []
+  }
+]

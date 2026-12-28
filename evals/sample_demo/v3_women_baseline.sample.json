@@ -1,0 +1,8 @@
+[
+  { "id": "w3_001", "score": 76, "verdict": "fail" },
+  { "id": "w3_002", "score": 84, "verdict": "pass" },
+  { "id": "w3_003", "score": 82, "verdict": "pass" },
+  { "id": "w3_004", "score": 81, "verdict": "pass" },
+  { "id": "w3_005", "score": 85, "verdict": "pass", "assessment_status": "final" },
+  { "id": "w3_006", "score": 80, "verdict": "pass", "assessment_status": "final" }
+]
